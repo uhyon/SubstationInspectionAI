@@ -1,0 +1,75 @@
+{
+  "design_version": "0.2",
+  "frame": "world",
+  "units": {"length": "m", "angle": "rad"},
+  "site_bounds_xy_m": [[-50, 50], [-40, 40]],
+  "patrol_road": {"x_limits_m": [-49.8, 48.5], "y_limits_m": [-4, 4], "overhead_visual_min_z_m": 5.5},
+  "phases": ["A", "B", "C"],
+  "ais_bus": {"id": "BUS154", "voltage_kv": 154, "phase_y_m": [15.0, 17.3, 19.6], "z_m": 8.5, "x_limits_m": [-46, 46]},
+  "indoor_switchgear": {
+    "building": "switchgear_building",
+    "voltage_kv": 22.9,
+    "sections": [
+      {"id": "BUS22_A", "incomer": "TR01", "feeders": ["F01", "F02"]},
+      {"id": "BUS22_B", "incomer": "TR02", "feeders": ["F03", "F04"]}
+    ],
+    "bus_tie": {"id": "BT22", "between": ["BUS22_A", "BUS22_B"], "normal_state": "open"}
+  },
+  "bays": [
+    {
+      "id": "LB01", "center_x_m": -36, "incoming": "LINE01",
+      "series_north_to_south": ["DS01", "CT01", "CB01", "DS02"],
+      "branches": {"LINE01": ["CVT01", "LA01"], "CT01_south": ["ES01"]},
+      "voltage_kv": 154
+    },
+    {
+      "id": "TB01", "center_x_m": -12, "transformer": "TR01",
+      "series_north_to_south": ["DS03", "CB02", "CT02", "TR01"],
+      "branches": {"CT02_south": ["LA02", "ES02"]},
+      "voltage_kv": 154
+    },
+    {
+      "id": "TB02", "center_x_m": 12, "transformer": "TR02",
+      "series_north_to_south": ["DS04", "CB03", "CT03", "TR02"],
+      "branches": {"CT03_south": ["LA03", "ES03"]},
+      "voltage_kv": 154
+    },
+    {
+      "id": "LB02", "center_x_m": 36, "incoming": "LINE02",
+      "series_north_to_south": ["DS05", "CT04", "CB04", "DS06"],
+      "branches": {"LINE02": ["CVT02", "LA04"], "CT04_south": ["ES04"]},
+      "voltage_kv": 154
+    }
+  ],
+  "equipment": [
+    {"id": "DS01", "type": "DS", "bay": "LB01", "xyz_m": [-36, 32.7, 0], "normal_state": "closed"},
+    {"id": "CT01", "type": "CT", "bay": "LB01", "xyz_m": [-36, 28.8, 2.3], "phase_pitch_m": 2.2},
+    {"id": "CB01", "type": "CB", "bay": "LB01", "xyz_m": [-36, 26.2, 0], "normal_state": "closed"},
+    {"id": "DS02", "type": "DS", "bay": "LB01", "xyz_m": [-36, 22.7, 0], "normal_state": "closed"},
+    {"id": "CVT01", "type": "CVT", "bay": "LB01", "xyz_m": [-27, 32.7, 0.7], "phase_pitch_m": 2.2},
+    {"id": "LA01", "type": "LA", "bay": "LB01", "xyz_m": [-45.5, 32.2, 0.7], "phase_pitch_m": 2.2},
+    {"id": "ES01", "type": "ES", "bay": "LB01", "xyz_m": [-27, 24.9, 0], "phase_pitch_m": 2.2, "normal_state": "open"},
+
+    {"id": "DS03", "type": "DS", "bay": "TB01", "xyz_m": [-12, 11.8, 0], "normal_state": "closed"},
+    {"id": "CB02", "type": "CB", "bay": "TB01", "xyz_m": [-12, 8.1, 0], "normal_state": "closed"},
+    {"id": "CT02", "type": "CT", "bay": "TB01", "xyz_m": [-12, 5.25, 2.3], "phase_pitch_m": 2.2},
+    {"id": "ES02", "type": "ES", "bay": "TB01", "xyz_m": [-3.4, 7.0, 0], "phase_pitch_m": 2.2, "normal_state": "open"},
+    {"id": "LA02", "type": "LA", "bay": "TB01", "xyz_m": [-21.2, -9, 0.9], "phase_pitch_m": 2.2},
+    {"id": "TR01", "type": "TR", "bay": "TB01", "xyz_m": [-12, -13, 0.18], "yaw_rad": 3.141592653589793, "voltage_kv": [154, 22.9], "rated_mva": 45},
+
+    {"id": "DS04", "type": "DS", "bay": "TB02", "xyz_m": [12, 11.8, 0], "normal_state": "closed"},
+    {"id": "CB03", "type": "CB", "bay": "TB02", "xyz_m": [12, 8.1, 0], "normal_state": "closed"},
+    {"id": "CT03", "type": "CT", "bay": "TB02", "xyz_m": [12, 5.25, 2.3], "phase_pitch_m": 2.2},
+    {"id": "ES03", "type": "ES", "bay": "TB02", "xyz_m": [3.4, 7.0, 0], "phase_pitch_m": 2.2, "normal_state": "open"},
+    {"id": "LA03", "type": "LA", "bay": "TB02", "xyz_m": [21.2, -9, 0.9], "phase_pitch_m": 2.2},
+    {"id": "TR02", "type": "TR", "bay": "TB02", "xyz_m": [12, -13, 0.18], "yaw_rad": 3.141592653589793, "voltage_kv": [154, 22.9], "rated_mva": 45},
+
+    {"id": "DS05", "type": "DS", "bay": "LB02", "xyz_m": [36, 32.7, 0], "normal_state": "closed"},
+    {"id": "CT04", "type": "CT", "bay": "LB02", "xyz_m": [36, 28.8, 2.3], "phase_pitch_m": 2.2},
+    {"id": "CB04", "type": "CB", "bay": "LB02", "xyz_m": [36, 26.2, 0], "normal_state": "closed"},
+    {"id": "DS06", "type": "DS", "bay": "LB02", "xyz_m": [36, 22.7, 0], "normal_state": "closed"},
+    {"id": "CVT02", "type": "CVT", "bay": "LB02", "xyz_m": [27, 32.7, 0.7], "phase_pitch_m": 2.2},
+    {"id": "LA04", "type": "LA", "bay": "LB02", "xyz_m": [45.5, 32.2, 0.7], "phase_pitch_m": 2.2},
+    {"id": "ES04", "type": "ES", "bay": "LB02", "xyz_m": [27, 24.9, 0], "phase_pitch_m": 2.2, "normal_state": "open"}
+  ]
+}

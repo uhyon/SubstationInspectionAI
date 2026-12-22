@@ -1,0 +1,6 @@
+{
+  "overview": {"eye_xyz_m": [71, -90, 84], "look_at_xyz_m": [1, 1, 1.5]},
+  "transformer": {"eye_xyz_m": [-22.5, -23, 11], "look_at_xyz_m": [-12, -13, 3.4]},
+  "line-bay": {"eye_xyz_m": [-48, 17, 11], "look_at_xyz_m": [-36, 29, 5]},
+  "patrol": {"eye_xyz_m": [-28, 1.2, 1.5], "look_at_xyz_m": [-38, 26, 2.0]}
+}

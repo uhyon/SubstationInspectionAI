@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <model name="substation_es_finished">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="body">
+      <visual name="catalog_mesh">
+        <pose>0 0 0 1.57079633 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://substation_es_finished/meshes/earthing-switch-stand.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <cast_shadows>true</cast_shadows>
+      </visual>
+      <collision name="equipment_envelope">
+        <pose>0 0 0.905 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.7 0.9 1.81</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

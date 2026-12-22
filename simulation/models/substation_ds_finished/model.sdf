@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <model name="substation_ds_finished">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="body">
+      <visual name="catalog_mesh">
+        <pose>0 0 0 1.57079633 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://substation_ds_finished/meshes/three-pole-disconnector.glb</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <cast_shadows>true</cast_shadows>
+      </visual>
+      <collision name="equipment_envelope">
+        <pose>0 0 2.3329835 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>5.9 3.7 4.665967</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

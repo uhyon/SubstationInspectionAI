@@ -1,0 +1,463 @@
+{
+  "BUS_POST": {
+    "name": "Bus Post Insulator Stack",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-bus-post-insulator/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/326eec029ed6ebd95a4eec97e20b775efc3da831da76c2fa637d77884cb4e5ba/grid-substation/substation-bus-post-insulator/substation-bus-post-insulator.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/bus-post-insulator.glb",
+    "source_sha256": "326eec029ed6ebd95a4eec97e20b775efc3da831da76c2fa637d77884cb4e5ba",
+    "source_bytes": 176364,
+    "source_bounds_z_up_m": [
+      [
+        -0.26,
+        -0.26,
+        0.0
+      ],
+      [
+        0.26,
+        0.26,
+        1.55
+      ]
+    ],
+    "source_size_xyz_m": [
+      0.52,
+      0.52,
+      1.55
+    ],
+    "triangles": 1552,
+    "model": "substation_bus_post_finished",
+    "runtime_mesh_path": "models/substation_bus_post_finished/meshes/bus-post-insulator.glb",
+    "runtime_sha256": "11910e7680637b38e8f6d61587ae945ae45d409dd15a4f35ca0221482b264f10",
+    "runtime_bounds_z_up_m": [
+      [
+        -0.26,
+        -0.26,
+        0.0
+      ],
+      [
+        0.26,
+        0.26,
+        1.55
+      ]
+    ],
+    "placeholder": false,
+    "materials": 3,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "CVT": {
+    "name": "Capacitive Voltage Transformer",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-capacitive-voltage-transformer/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/9e47ea154fce18dc618ca5394b24f191a7e6360bd490aae6d3ec296c8c5c12b9/grid-substation/substation-capacitive-voltage-transformer/substation-capacitive-voltage-transformer.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/capacitive-voltage-transformer.glb",
+    "source_sha256": "9e47ea154fce18dc618ca5394b24f191a7e6360bd490aae6d3ec296c8c5c12b9",
+    "source_bytes": 34032,
+    "source_bounds_z_up_m": [
+      [
+        -0.625,
+        -0.475,
+        0.0
+      ],
+      [
+        0.625,
+        0.475,
+        2.755
+      ]
+    ],
+    "source_size_xyz_m": [
+      1.25,
+      0.95,
+      2.755
+    ],
+    "triangles": 252,
+    "model": "substation_cvt_finished",
+    "runtime_mesh_path": "models/substation_cvt_finished/meshes/capacitive-voltage-transformer.glb",
+    "runtime_sha256": "584a548898ff7538c10e2c547dcb6cac49a2210e03dfca9eed80ffab02aa5014",
+    "runtime_bounds_z_up_m": [
+      [
+        -0.625,
+        -0.475,
+        0.0
+      ],
+      [
+        0.625,
+        0.475,
+        2.755
+      ]
+    ],
+    "placeholder": false,
+    "materials": 3,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "CT": {
+    "name": "Current Transformer",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-current-transformer/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/c84335a6165f3bd4f53b897cce56e27df9130091640026cb80d29629d2099230/grid-substation/substation-current-transformer/substation-current-transformer.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/current-transformer.glb",
+    "source_sha256": "c84335a6165f3bd4f53b897cce56e27df9130091640026cb80d29629d2099230",
+    "source_bytes": 15612,
+    "source_bounds_z_up_m": [
+      [
+        -0.425,
+        -0.4,
+        0.0
+      ],
+      [
+        0.425,
+        0.4,
+        1.828
+      ]
+    ],
+    "source_size_xyz_m": [
+      0.85,
+      0.8,
+      1.828
+    ],
+    "triangles": 100,
+    "model": "substation_ct_finished",
+    "runtime_mesh_path": "models/substation_ct_finished/meshes/current-transformer.glb",
+    "runtime_sha256": "25128b88fa902ea0f26a626029a1e1ba9e5bb08c4d26d8dd7fdca69685a9bfab",
+    "runtime_bounds_z_up_m": [
+      [
+        -0.425,
+        -0.4,
+        0.0
+      ],
+      [
+        0.425,
+        0.4,
+        1.828
+      ]
+    ],
+    "placeholder": false,
+    "materials": 3,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "ES": {
+    "name": "Earthing Switch Stand",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-earthing-switch-stand/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/555a6210b712fe02d3f74a3656d82b17d96e32be5481a06e1327c580bb85604a/grid-substation/substation-earthing-switch-stand/substation-earthing-switch-stand.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/earthing-switch-stand.glb",
+    "source_sha256": "555a6210b712fe02d3f74a3656d82b17d96e32be5481a06e1327c580bb85604a",
+    "source_bytes": 70692,
+    "source_bounds_z_up_m": [
+      [
+        -0.85,
+        -0.45,
+        0.0
+      ],
+      [
+        0.85,
+        0.45,
+        1.44
+      ]
+    ],
+    "source_size_xyz_m": [
+      1.7,
+      0.9,
+      1.44
+    ],
+    "triangles": 584,
+    "model": "substation_es_finished",
+    "runtime_mesh_path": "models/substation_es_finished/meshes/earthing-switch-stand.glb",
+    "runtime_sha256": "cdab526ccf56a00311388510f2b0f04ec499e33535a4fce29ca428ec5cb5e46b",
+    "runtime_bounds_z_up_m": [
+      [
+        -0.85,
+        -0.45,
+        0.0
+      ],
+      [
+        0.85,
+        0.45,
+        1.81
+      ]
+    ],
+    "placeholder": false,
+    "materials": 5,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: rotate single-pole blade upward 72 degrees to depict normally open",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "CB": {
+    "name": "Live Tank Circuit Breaker",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-live-tank-breaker/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/152bd61b651654f13f2d76e28af4071af493e6fd18819fcd6e4195f7ab5674b5/grid-substation/substation-live-tank-breaker/substation-live-tank-breaker.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/live-tank-breaker.glb",
+    "source_sha256": "152bd61b651654f13f2d76e28af4071af493e6fd18819fcd6e4195f7ab5674b5",
+    "source_bytes": 552860,
+    "source_bounds_z_up_m": [
+      [
+        -3.56,
+        -0.91,
+        0.0
+      ],
+      [
+        3.16,
+        0.91,
+        6.84
+      ]
+    ],
+    "source_size_xyz_m": [
+      6.72,
+      1.82,
+      6.84
+    ],
+    "triangles": 4508,
+    "model": "substation_cb_finished",
+    "runtime_mesh_path": "models/substation_cb_finished/meshes/live-tank-breaker.glb",
+    "runtime_sha256": "8399ee11c5ebc42c8db5ba5d9727254503a638052a0b2022c39c5df4d07c708a",
+    "runtime_bounds_z_up_m": [
+      [
+        -3.56,
+        -0.91,
+        0.0
+      ],
+      [
+        3.16,
+        0.91,
+        6.84
+      ]
+    ],
+    "placeholder": false,
+    "materials": 11,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "TR": {
+    "name": "Main Power Transformer",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-main-power-transformer/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/5984ab5703ee9e4f6d5bbf15e0bbea99f946a8435fc7a4721086c0bcb01548ca/grid-substation/substation-main-power-transformer/substation-main-power-transformer.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/main-power-transformer.glb",
+    "source_sha256": "5984ab5703ee9e4f6d5bbf15e0bbea99f946a8435fc7a4721086c0bcb01548ca",
+    "source_bytes": 1244072,
+    "source_bounds_z_up_m": [
+      [
+        -3.9,
+        -2.5,
+        0.0
+      ],
+      [
+        3.9,
+        2.5,
+        7.31
+      ]
+    ],
+    "source_size_xyz_m": [
+      7.8,
+      5.0,
+      7.31
+    ],
+    "triangles": 9400,
+    "model": "substation_tr_finished",
+    "runtime_mesh_path": "models/substation_tr_finished/meshes/main-power-transformer.glb",
+    "runtime_sha256": "611cf88b8e6c37ec82234f9e6541ed7848a01d27ce29bbc286ac8a57db1fda6b",
+    "runtime_bounds_z_up_m": [
+      [
+        -3.9,
+        -2.5,
+        0.0
+      ],
+      [
+        3.9,
+        2.5,
+        7.31
+      ]
+    ],
+    "placeholder": false,
+    "materials": 13,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "GANTRY": {
+    "name": "Overhead Line Gantry",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-overhead-line-gantry/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/a9515cdae5f8b54673fd687cc244ea70c551695fc78e0af02f1c93f4f138e7bd/grid-substation/substation-overhead-line-gantry/substation-overhead-line-gantry.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/overhead-line-gantry.glb",
+    "source_sha256": "a9515cdae5f8b54673fd687cc244ea70c551695fc78e0af02f1c93f4f138e7bd",
+    "source_bytes": 1092732,
+    "source_bounds_z_up_m": [
+      [
+        -7.3,
+        -9.178636,
+        0.0
+      ],
+      [
+        7.3,
+        1.3,
+        14.68
+      ]
+    ],
+    "source_size_xyz_m": [
+      14.6,
+      10.478636,
+      14.68
+    ],
+    "triangles": 7096,
+    "model": "substation_gantry_finished",
+    "runtime_mesh_path": "models/substation_gantry_finished/meshes/overhead-line-gantry.glb",
+    "runtime_sha256": "6d2902796c1679e3852d60928febcca76c1c746a32503976e3beeecc2d67cc7b",
+    "runtime_bounds_z_up_m": [
+      [
+        -7.3,
+        -2.937164,
+        0.0
+      ],
+      [
+        7.3,
+        0.416,
+        14.68
+      ]
+    ],
+    "placeholder": false,
+    "materials": 5,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "SDF: compress north-south length to 32% to keep incoming stubs inside the site",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "LA": {
+    "name": "Surge Arrester",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-surge-arrester/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/bcd4a180f168d4ab89fb7ee6f9273a9f84bf1234037e0f9b6f6e7344e4f7b9bb/grid-substation/substation-surge-arrester/substation-surge-arrester.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/surge-arrester.glb",
+    "source_sha256": "bcd4a180f168d4ab89fb7ee6f9273a9f84bf1234037e0f9b6f6e7344e4f7b9bb",
+    "source_bytes": 46048,
+    "source_bounds_z_up_m": [
+      [
+        -0.3,
+        -0.3,
+        0.0
+      ],
+      [
+        0.3,
+        0.3,
+        2.4
+      ]
+    ],
+    "source_size_xyz_m": [
+      0.6,
+      0.6,
+      2.4
+    ],
+    "triangles": 348,
+    "model": "substation_la_finished",
+    "runtime_mesh_path": "models/substation_la_finished/meshes/surge-arrester.glb",
+    "runtime_sha256": "284190b3f0bd5b34017783602d26d5c11a36a6288c10664a64f16c4a7e0370df",
+    "runtime_bounds_z_up_m": [
+      [
+        -0.3,
+        -0.3,
+        0.0
+      ],
+      [
+        0.3,
+        0.3,
+        2.4
+      ]
+    ],
+    "placeholder": false,
+    "materials": 4,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  },
+  "DS": {
+    "name": "Three-Pole Disconnector",
+    "source_url": "https://kernelcad.com/catalog/grid-substation/substation-three-pole-disconnector/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/0d1177fc0624b533b0d1f11115540e7b6e95182844e0b787f9223700c848d9a9/grid-substation/substation-three-pole-disconnector/substation-three-pole-disconnector.glb",
+    "license": "CC0-1.0",
+    "source_format": "GLB",
+    "source_path": "assets/raw/three-pole-disconnector.glb",
+    "source_sha256": "0d1177fc0624b533b0d1f11115540e7b6e95182844e0b787f9223700c848d9a9",
+    "source_bytes": 816096,
+    "source_bounds_z_up_m": [
+      [
+        -2.95,
+        -1.85,
+        0.0
+      ],
+      [
+        2.95,
+        1.85,
+        4.665967
+      ]
+    ],
+    "source_size_xyz_m": [
+      5.9,
+      3.7,
+      4.665967
+    ],
+    "triangles": 6612,
+    "model": "substation_ds_finished",
+    "runtime_mesh_path": "models/substation_ds_finished/meshes/three-pole-disconnector.glb",
+    "runtime_sha256": "21decead690da374d1c9c5bafd914573f8e0d7ab8b2e2c782970a758ae7a3122",
+    "runtime_bounds_z_up_m": [
+      [
+        -2.95,
+        -1.85,
+        0.0
+      ],
+      [
+        2.95,
+        1.85,
+        4.665967
+      ]
+    ],
+    "placeholder": false,
+    "materials": 11,
+    "mixed_color_primitives": 0,
+    "modifications": [
+      "SDF: +90 degree mesh roll from glTF Y-up to world Z-up",
+      "SDF: separate primitive collision geometry",
+      "GLB: bake vertex palette into explicit per-primitive PBR materials"
+    ]
+  }
+}

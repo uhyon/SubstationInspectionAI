@@ -1,0 +1,9 @@
+{
+  "widths_are_simulation_assumptions": true,
+  "routes": [
+    {"id": "LB01", "x_m": [-41.6, -39.7], "y_m": [4, 34.5], "inspection_xy_m": [-40.65, 27.6]},
+    {"id": "LB02", "x_m": [39.7, 41.6], "y_m": [4, 34.5], "inspection_xy_m": [40.65, 27.6]},
+    {"id": "TR01", "x_m": [-5.75, -2.25], "y_m": [-21.14, -4], "inspection_xy_m": [-4, -13]},
+    {"id": "TR02", "x_m": [2.85, 5.15], "y_m": [-15.2, -4], "inspection_xy_m": [4, -13]}
+  ]
+}
