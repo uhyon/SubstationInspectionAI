@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ----- 이 프로젝트에서 더한 것 -----
+
+# ROS 2 빌드 결과와 주행 기록
+install/
+log/
+*.bag
+*.db3
+*.mcap
+
+# 학습한 모델 파일
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.torchscript
+*_openvino_model/
+
+# 열화상 원본 사진, 학습·시험 결과
+/datasets/
+/runs/
+/results/
+FLIR*.jpg
+
+# 운영체제와 편집기가 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
