@@ -2,7 +2,7 @@
 
 열화상 AI로 설비를 찾고, 과열이 의심되면 자리를 옮겨 다시 확인한다.
 
-기준일 2026-12-28. 시험 점수는 2026-12-24까지의 결과이며, 사람이 검수하기 전 상자로 잰 **임시 점수**이다.
+시험 점수는 사람이 검수하기 전 상자로 잰 **임시 점수**이다.
 
 > 이 저장소에는 지금 가상 변전소만 들어 있다. 이 문서에 적은 AI, 과열 판단, 로봇 주행 결과는 따로 시험한 것이고, 그 코드와 자료는 아직 저장소에 없다. 실행 방법은 [README](../README.md)에 있다.
 
@@ -1039,6 +1039,6 @@ AI는 사진에서 설비의 종류를 알아보고, 어느 설비의 어느 상
 24. [Nav2 공식 문서](https://docs.nav2.org/) · [Nav2 경량 시뮬레이터](https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_loopback_sim)
 25. [Gazebo 열화상 카메라 코드](https://github.com/gazebosim/gz-rendering/blob/gz-rendering8/ogre2/src/Ogre2ThermalCamera.cc): 온도를 256단계로 저장
 26. [FLIR 측정 거리 안내](https://www.flir.com/discover/professional-tools/how-far-can-you-measure-with-a-thermal-camera/): 뜨거운 점은 최소 3×3칸
-27. 자체 시험 기록 (2026-12-22\~24, 온도 비교만 12-28): AI 입력, 라벨링, 모델, 학습 방법, 1,114장 정리, 가상 열화상, 온도 읽는 법, 과열 판단 프로그램과 보완, 480건 재시험, 점검 위치, 로봇 주행, 실행 PC 속도
+27. 자체 시험 기록: AI 입력, 라벨링, 모델, 학습 방법, 1,114장 정리, 가상 열화상, 온도 읽는 법, 과열 판단 프로그램과 보완, 480건 재시험, 점검 위치, 로봇 주행, 실행 PC 속도
 28. [실제 과열 사진 (Roboflow step1/irmonitoring, CC BY 4.0)](https://universe.roboflow.com/step1/irmonitoring/dataset/1): 서로 다른 116장. 그중 109장은 앞의 실제 과열 열화상 109장과 같은 사진이고, 새 7장에는 과열 상자가 없음. 야외 접속부 81장(상자 127개)을 접속부 찾기 시험용으로 고름
 29. 변성기 열화상 508장 (CC BY 4.0, [PMC13468872](https://pmc.ncbi.nlm.nih.gov/articles/PMC13468872)): 같은 장면을 두 장씩 저장해 실제로는 254장면. 그중 40장을 골라 씀
