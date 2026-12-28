@@ -59,7 +59,7 @@ flowchart LR
 
 ## 가제보 실행
 
-Ubuntu 24.04(WSL2 포함)에 [Gazebo Harmonic](https://gazebosim.org/docs/harmonic/install_ubuntu/)이 설치되어 있어야 합니다. Gazebo Sim 8.16.0에서 검증했습니다. 모델과 텍스처는 저장소에 들어 있어 따로 받을 것이 없습니다.
+Ubuntu 24.04(WSL2 포함)와 Gazebo Harmonic이 필요합니다. 처음이라면 [설치 안내](docs/install.md)의 1번과 2번을 먼저 합니다. Gazebo Sim 8.16.0에서 검증했습니다. 모델과 텍스처는 저장소에 들어 있어 따로 받을 것이 없습니다.
 
 ```bash
 git clone https://github.com/uhyon/SubstationInspectionAI.git
@@ -90,11 +90,13 @@ python3 scripts/validate_substation.py                      # 설비 수, 위치
 | `simulation/config/` | 설비 목록, 순찰로와 점검 위치, 카메라 시점 |
 | `simulation/models/`, `simulation/assets/` | 설비 3D 모형과 원본, 출처 기록 |
 | `scripts/` | 실행, 월드 만들기, 검사 |
-| `docs/` | 계획서와 환경 문서 |
+| `docs/` | 계획서, 설치 안내, 환경 문서 |
+| `requirements.txt`, `requirements-train.txt` | 파이썬 패키지 목록. 모델 실행용과 학습용 |
 
 ## 문서
 
 - [계획서](docs/plan.md): 순찰 방법, 데이터, 모델 선정 이유, 과열 기준, 남은 일
+- [설치 안내](docs/install.md): 새 PC에 Gazebo, 파이썬 패키지, ROS 2를 설치하는 순서
 - [변전소 환경](docs/substation_environment.md): 실행 방법, 배치, 검증과 성능 기록
 - [변전소 구현 기록](PLANS.md) · [프로젝트 상태](docs/project_status.md)
 
