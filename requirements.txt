@@ -1,0 +1,6 @@
+# 모델 실행용 Python 패키지 (Python 3.12). 설치 방법: docs/install.md
+# Gazebo 가상 변전소만 실행할 때는 필요 없습니다.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+pytest==9.2.0

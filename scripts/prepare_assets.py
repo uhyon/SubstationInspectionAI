@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build local Gazebo model packages from the pinned kernelCAD GLBs."""
+"""버전을 고정한 kernelCAD GLB로 저장소용 Gazebo 모델 패키지를 만든다."""
 
 import argparse
 import hashlib
@@ -15,7 +15,7 @@ ASSETS = SIM / "assets"
 CATALOG = "https://kernelcad.com/catalog/grid-substation"
 DOWNLOADS = "https://mesh.kernelcad.com/catalog-downloads"
 
-# Asset catalog, source URLs and pinned original payload digests.
+# asset 목록, 출처 URL, 고정한 원본 파일의 SHA-256.
 SOURCES = {
     "BUS_POST": ("bus-post-insulator",
         "326eec029ed6ebd95a4eec97e20b775efc3da831da76c2fa637d77884cb4e5ba",
@@ -107,7 +107,7 @@ def source_metrics(document):
 
 def open_earthing_blade(document):
     blade, = [node for node in document["nodes"] if node.get("name") == "phase-1-blade"]
-    # Pivot the single-pole blade upward around its south end in the CAD coordinates (mm).
+    # CAD 좌표(mm)에서 단극 blade를 남쪽 끝을 축으로 위로 돌린다.
     angle = radians(72)
     c, s = cos(angle), sin(angle)
     y, z = -190, 1395
@@ -205,7 +205,7 @@ def asset_test_world():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--asset-test-only", action="store_true", help="Build only the single-surge-arrester smoke test")
+    parser.add_argument("--asset-test-only", action="store_true", help="피뢰기 1대만 있는 시험용 모델만 만든다")
     args = parser.parse_args()
     if args.asset_test_only:
         build_asset("LA")

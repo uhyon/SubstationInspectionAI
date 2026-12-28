@@ -1,0 +1,14 @@
+# 모델 학습용 Python 패키지 (Python 3.12, 그래픽카드 없는 PC). 실행용 패키지도 함께 설치됩니다.
+-r requirements.txt
+
+# CPU용 PyTorch. +cpu를 빼면 리눅스에서는 5GB가 넘는 그래픽카드용이 설치됩니다.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+
+# 이름이 다르지만 ultralytics와 같은 프로그램입니다. 화면 없는 OpenCV를 써서 실행용과 겹치지 않습니다.
+# ultralytics를 따로 설치하지 마세요. OpenCV가 두 벌 깔립니다.
+ultralytics-opencv-headless==8.4.253
+onnx==1.24.0
+pycocotools==2.0.11
+pyyaml==6.0.5

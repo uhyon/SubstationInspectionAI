@@ -1,4 +1,4 @@
-"""Local SDFormat generation shared by the asset and world scripts."""
+"""asset 스크립트와 월드 스크립트가 함께 쓰는 SDFormat 생성 함수."""
 
 from math import atan2, hypot
 from pathlib import Path
@@ -66,7 +66,7 @@ def solid(link, name, center, size, color, *, collide=True, shape="box", rotatio
 def cylinder_between(link, name, first, last, radius, color=CONDUCTOR):
     dx, dy, dz = (end - start for start, end in zip(first, last))
     center = tuple((start + end) / 2 for start, end in zip(first, last))
-    # Pitch from +Z and yaw from +X align the cylinder's local Z to the segment.
+    # +Z 기준 pitch와 +X 기준 yaw로 원기둥의 local Z축을 선분 방향에 맞춘다.
     rotation = (0, atan2(hypot(dx, dy), dz), atan2(dy, dx))
     solid(link, name, center, (radius, hypot(dx, dy, dz)), color,
           collide=False, shape="cylinder", rotation=rotation)

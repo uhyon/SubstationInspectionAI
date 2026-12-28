@@ -1,4 +1,4 @@
-"""Convert catalog vertex palettes to explicit materials and build local surface tiles."""
+"""카탈로그의 vertex palette를 명시적 material로 바꾸고, 저장소용 바닥 texture tile을 만든다."""
 
 from collections import Counter
 from math import hypot
@@ -81,7 +81,7 @@ def prepare_surface_tiles():
         pixels = [tuple(c + jitter for c in base) for jitter in
                   (rng.randint(-variation, variation) for _ in range(size*size))]
         if name == "gravel":
-            # Draw periodic pebble silhouettes into the 2D tile, including wrap-around.
+            # 2D tile에 자갈 윤곽을 그린다. 가장자리를 넘으면 반대편으로 이어 반복해도 이음매가 없게 한다.
             for _ in range(1500):
                 x, y = rng.randrange(size), rng.randrange(size)
                 width, length = rng.randint(1, 3), rng.randint(1, 3)
@@ -96,7 +96,7 @@ def prepare_surface_tiles():
 
 
 def surface_overlay(link, name, patches, texture, period):
-    """Emit coplanar UV-mapped quads at their specified XYZ coordinates."""
+    """지정한 XYZ 좌표에 UV를 입힌 같은 평면의 사각형들을 만든다."""
     dest = SURFACES / "meshes" / f"{name}.obj"
     dest.parent.mkdir(parents=True, exist_ok=True)
     lines = ["# Generated surface quads", "vn 0 0 1"]
