@@ -42,7 +42,7 @@ runs/
 
 # ----- 만들 때마다 생기는 것 -----
 
-# 파이썬
+# Python
 __pycache__/
 *.py[cod]
 *.so

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the substation registry, local resources and static layout."""
+"""변전소 설비 목록(registry), 저장소 안 자원, 정적 배치를 검사한다."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -295,7 +295,7 @@ def check_terminal_meshes(registry, assets):
             elif kind == "TR":
                 names = (f"hv-bushing-{3-i}-pad",)
             elif kind == "CT":
-                # The simplified CT uses a separate, generated primary bar.
+                # 단순화한 CT는 따로 생성한 1차 도체(primary bar)를 쓴다.
                 continue
             else:
                 names = ({"ES": "phase-1-insulator-1", "CVT": "divider-section-4", "LA": "top-terminal"}[kind],)
@@ -342,7 +342,7 @@ def dot(a, b):
 
 
 def segment_distance(first, last, other_first, other_last):
-    """Distance between two finite three-dimensional centerlines."""
+    """길이가 있는 두 3차원 중심선 사이의 거리."""
     along = vector_difference(last, first)
     across = vector_difference(other_last, other_first)
     between = vector_difference(first, other_first)
@@ -387,7 +387,7 @@ def check_conductors(registry, static, road_box, grounded):
             for structure, bounds in grounded:
                 require(not segment_intersects_box(first, last, bounds, radius),
                         f"{label}: conductor penetrates {structure}")
-            # Clip the longitudinal projection of overhead segments to the road strip.
+            # 머리 위를 지나는 도체 선분을 길이 방향으로 투영해 도로 폭 안만 남긴다.
             if max(y-dy, y+dy)+radius < road_box[0][1] or min(y-dy, y+dy)-radius > road_box[1][1]:
                 continue
             if abs(dy) < EPS:
@@ -441,7 +441,7 @@ def check_gazebo_schema():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gazebo", action="store_true", help="Also validate the active, asset-test, and recovery worlds with gz sdf")
+    parser.add_argument("--gazebo", action="store_true", help="현재 월드, asset 시험 월드, 복구 월드도 gz sdf로 검사한다")
     args = parser.parse_args()
     try:
         assets = validate_assets()

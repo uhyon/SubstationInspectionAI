@@ -1,13 +1,13 @@
 # 새 PC에 설치하기
 
-Windows의 WSL2 Ubuntu 24.04 기준입니다. 우분투 PC라면 1번을 건너뜁니다. 필요한 것만 위에서부터 차례로 설치하면 됩니다.
+Windows의 WSL2 Ubuntu 24.04 기준입니다. Ubuntu PC라면 1번을 건너뜁니다. 필요한 것만 위에서부터 차례로 설치하면 됩니다.
 
 | 순서 | 설치할 것 | 필요한 때 | 확인 상태 |
 |---|---|---|---|
 | 1 | WSL2 Ubuntu 24.04 | 모든 작업 | 실행 PC에서 사용 중 |
 | 2 | Gazebo Harmonic | 가상 변전소 실행 | 실행 PC에서 확인 (Gazebo Sim 8.16.0) |
-| 3 | 파이썬 패키지 (실행용) | 학습한 모델 실행 | 빈 Python 3.12에 설치해 확인 |
-| 4 | 파이썬 패키지 (학습용) | 모델 학습 | CPU용 PyTorch 설치만 확인 전 |
+| 3 | Python 패키지 (실행용) | 학습한 모델 실행 | 빈 Python 3.12에 설치해 확인 |
+| 4 | Python 패키지 (학습용) | 모델 학습 | CPU용 PyTorch 설치만 확인 전 |
 | 5 | ROS 2 Jazzy와 RB-VOGUI | 로봇 주행 | 실행 PC에 설치하고 로봇 움직임까지 확인. 자율주행은 추가 시험 필요 |
 
 **아무것도 없는 PC에서 1번부터 5번까지 이어서 해 보지는 않았습니다.** 위 표는 단계마다 따로 확인한 것입니다.
@@ -43,7 +43,7 @@ cd SubstationInspectionAI
 
 변전소 화면이 열리면 끝입니다. 공식 안내: [Gazebo Harmonic 설치](https://gazebosim.org/docs/harmonic/install_ubuntu/)
 
-## 3. 파이썬 패키지 (실행용)
+## 3. Python 패키지 (실행용)
 
 저장소 폴더에서 합니다. 약 320MB를 씁니다. 모델과 판단 코드는 아직 저장소에 없으므로, 지금은 환경만 미리 갖추는 단계입니다.
 
@@ -57,7 +57,7 @@ python -c "import cv2, numpy, onnxruntime; print('설치됨')"
 
 다음부터는 터미널을 열 때마다 `source .venv/bin/activate`만 실행합니다.
 
-## 4. 파이썬 패키지 (학습용)
+## 4. Python 패키지 (학습용)
 
 모델을 학습할 PC에만 설치합니다. 3번과 같은 `.venv`에 설치해도 됩니다.
 

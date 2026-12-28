@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the local Gazebo substation world from equipment_registry.yaml."""
+"""equipment_registry.yaml로 저장소용 Gazebo 변전소 월드를 만든다."""
 
 import json
 from math import ceil, cos, pi, sin
@@ -58,7 +58,7 @@ def ground_and_perimeter(world, road, routes):
             solid(ground, f"{route['id']}_stop_{sign}", (x, y + sign*0.24, 0.02),
                   (0.9, 0.075, 0.005), YELLOW, collide=False)
     fence = static_model(world, "perimeter_fence")
-    # West entrance opens directly onto the patrol road.
+    # 서쪽 출입구는 순찰 도로로 바로 이어진다.
     segments = (("north", (-49.5, 39.5), (49.5, 39.5)),
                 ("south", (-49.5, -39.5), (49.5, -39.5)),
                 ("east", (49.5, -39.5), (49.5, 39.5)),
@@ -138,7 +138,7 @@ def transformer_civil(world, item):
         solid(link, label, (0, dy, 0.23), (11.8, 0.28, 0.46), CONCRETE)
     for label, dx in (("east", 5.75), ("west", -5.75)):
         solid(link, label, (dx, 0, 0.23), (0.28, 8.52, 0.46), CONCRETE)
-    # Surface lid represents the covered underground route into the 22.9 kV hall.
+    # 지면의 덮개는 22.9 kV 건물로 들어가는 지하 경로를 나타낸다.
     trench = static_model(world, f"{item['id']}_lv_trench")
     for index in range(6):
         solid(trench, f"cover_{index}", (x, -17.75 - index*0.69, 0.023), (2.45, 0.66, 0.046),
@@ -211,7 +211,7 @@ def terminals(item, phase_index):
         x = phase_offsets(item["phase_pitch_m"])[phase_index]
         return world_point(item, (x, 0.39, 1.79)), world_point(item, (x, -0.39, 1.79))
     if kind == "TR":
-        # The HV row faces north after the catalog transformer is rotated 180 degrees.
+        # 카탈로그 변압기를 180도 돌렸으므로 HV 쪽 부싱 열은 북쪽을 향한다.
         return (world_point(item, (0.5-phase_index, -0.6, 7.27)),)
     x = phase_offsets(item["phase_pitch_m"])[phase_index]
     return (world_point(item, (x, 0.198 if kind == "ES" else 0,
@@ -224,7 +224,7 @@ def bus_tap(link, name, origin, bus_y, height):
 
 
 def branch(link, name, origin, destinations, offset):
-    # One common rise per phase, followed by jumps to each shunt terminal.
+    # 상마다 공통 도체를 한 번 올린 뒤, 각 분기 단자로 jumper를 잇는다.
     x, y, z = origin
     level = max(z, *(point[2] for _, point in destinations)) + 1.95 + offset
     top = (x, y, level)
@@ -300,7 +300,7 @@ def bay_conductors(world, registry, bay, equipment):
 
 
 def normalize_baseline_collision_names(path):
-    """Keep the recovery snapshot and update only its conflicting collision names."""
+    """복구용 snapshot은 그대로 두고, 겹치는 collision 이름만 고친다."""
     if not path.is_file():
         return
 

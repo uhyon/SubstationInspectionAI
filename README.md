@@ -2,9 +2,9 @@
 
 SubstationInspectionAI는 열화상 AI로 변전 설비를 찾고, 과열이 의심되면 자리를 옮겨 한 번 더 확인하는 순찰 로봇을 가상 변전소에서 만드는 프로젝트입니다.
 
-![가제보로 만든 가상 변전소의 주변압기 구역](docs/substation_screenshots/transformer.jpg)
+![Gazebo로 만든 가상 변전소의 주변압기 구역](docs/substation_screenshots/transformer.jpg)
 
-> 지금 이 저장소에서 실행할 수 있는 것은 **가제보 가상 변전소**입니다. AI, 과열 판단, 로봇 주행 코드는 아직 들어 있지 않습니다.
+> 지금 이 저장소에서 실행할 수 있는 것은 **Gazebo 가상 변전소**입니다. AI, 과열 판단, 로봇 주행 코드는 아직 들어 있지 않습니다.
 
 ## 목적
 
@@ -57,7 +57,7 @@ flowchart LR
 
 지금까지 잰 설비 찾기 점수는 약 0.9(AP50, 1이 만점)입니다. **사람이 검수하기 전 상자로 잰 임시 점수**이며, 과열을 맞힌 정확도가 아닙니다. 자세한 수치와 한계는 [계획서](docs/plan.md)에 있습니다.
 
-## 가제보 실행
+## Gazebo 실행
 
 Ubuntu 24.04(WSL2 포함)와 Gazebo Harmonic이 필요합니다. 처음이라면 [설치 안내](docs/install.md)의 1번과 2번을 먼저 합니다. Gazebo Sim 8.16.0에서 검증했습니다. 모델과 텍스처는 저장소에 들어 있어 따로 받을 것이 없습니다.
 
@@ -86,17 +86,17 @@ python3 scripts/validate_substation.py                      # 설비 수, 위치
 
 | 경로 | 내용 |
 |---|---|
-| `simulation/worlds/` | 가제보 월드 |
+| `simulation/worlds/` | Gazebo 월드 |
 | `simulation/config/` | 설비 목록, 순찰로와 점검 위치, 카메라 시점 |
 | `simulation/models/`, `simulation/assets/` | 설비 3D 모형과 원본, 출처 기록 |
 | `scripts/` | 실행, 월드 만들기, 검사 |
 | `docs/` | 계획서, 설치 안내, 환경 문서 |
-| `requirements.txt`, `requirements-train.txt` | 파이썬 패키지 목록. 모델 실행용과 학습용 |
+| `requirements.txt`, `requirements-train.txt` | Python 패키지 목록. 모델 실행용과 학습용 |
 
 ## 문서
 
 - [계획서](docs/plan.md): 순찰 방법, 데이터, 모델 선정 이유, 과열 기준, 남은 일
-- [설치 안내](docs/install.md): 새 PC에 Gazebo, 파이썬 패키지, ROS 2를 설치하는 순서
+- [설치 안내](docs/install.md): 새 PC에 Gazebo, Python 패키지, ROS 2를 설치하는 순서
 - [변전소 환경](docs/substation_environment.md): 실행 방법, 배치, 검증과 성능 기록
 - [변전소 구현 기록](PLANS.md) · [프로젝트 상태](docs/project_status.md)
 

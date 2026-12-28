@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move the running Gazebo camera or prepare the optional shadow mode."""
+"""실행 중인 Gazebo의 카메라 시점을 옮기거나, 선택 기능인 그림자 모드를 준비한다."""
 
 import argparse
 import json
