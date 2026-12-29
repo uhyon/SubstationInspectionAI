@@ -1,0 +1,8 @@
+{
+  "id": "patrol_robot",
+  "model": "robotnik_rbvogui",
+  "xyz_m": [34.0, -2.0, 0.0],
+  "yaw_rad": 3.141592653589793,
+  "static": true,
+  "placement_basis": "Design assumption: centre of the charging station access lane in X (31.75 to 36.25 m) and middle of the southern half of the patrol road in Y (-4 to 0 m), facing west towards most of the road. The wheels stand on the ground collision plane at z=0."
+}

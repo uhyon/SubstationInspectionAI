@@ -20,6 +20,59 @@ Gazebo Harmonic(Sim 8)이 설치된 환경에서 저장소 루트 기준으로 �
 
 WSLg에서 X 디스플레이에 접속할 수 있다면 `LIBGL_ALWAYS_SOFTWARE=1 ./scripts/launch_substation.sh`로 Mesa 소프트웨어 렌더링을 선택할 수 있다. 실제 성능은 렌더러와 화면 크기에 따라 달라진다. [Gazebo Harmonic 그래픽 문제 해결](https://gazebosim.org/docs/harmonic/troubleshooting/)
 
+## 로봇 조종
+
+순찰 로봇 RB-VOGUI를 키보드로 움직인다. ROS 2 Jazzy와 `gz_ros2_control`, `robotnik_controllers`, `joint_state_broadcaster`, `ros_gz_bridge`가 필요하다. 자율주행과 센서 신호는 들어 있지 않다. 위의 `launch_substation.sh`는 ROS 2 없이 고정된 로봇을 보여 주며 그대로 쓸 수 있다.
+
+```bash
+./scripts/drive_substation.sh            # Gazebo 창과 키보드 조종
+./scripts/drive_substation.sh --server   # 창 없이 키보드 조종
+```
+
+명령을 실행한 터미널이나 Gazebo 창을 누른 뒤 키를 누르고 있는다. 두 창에서 같은 키를 쓴다.
+
+| 키 | 동작 | 명령 속도 |
+|---|---|---|
+| 위 / 아래 | 앞으로 / 뒤로 | 2.5 m/s (실제 RB-VOGUI 자료표의 최고 속도) |
+| 왼쪽 / 오른쪽 | 제자리 회전 | 0.5 rad/s (설계 가정) |
+| `a` / `d` | 방향은 그대로 두고 왼쪽 / 오른쪽 옆으로 | 0.3 m/s (설계 가정) |
+| 스페이스 | 급정지 | 0 |
+| `q`, Ctrl+C | 로봇을 세우고 모두 끝내기. 터미널에서만 된다 | |
+
+- 키를 떼면 속도를 줄여 멈춘다. **최고 속도에서는 약 2.6초, 3.6 m를 더 간다.** 급할 때는 스페이스를 누른다. 최고 속도에서 약 0.3초, 0.4 m 만에 선다.
+- 터미널과 창은 키를 뗀 신호를 주지 않아서 키 반복이 0.2초 끊기면 뗀 것으로 본다. 처음 한 번 누르면 키 반복을 기다리느라 터미널은 0.6초, 창은 0.8초 동안 명령이 이어진다.
+- 옆 이동 명령에는 앞 성분 0.0001 m/s를 섞는다. 제조사 제어기가 앞뒤 성분이 정확히 0인 옆 명령에서 멈춰 있을 수 있기 때문이다. **다른 프로그램이 `cmd_vel`로 옆 이동을 보낼 때도 같은 처리가 필요하다.** 근거는 `PLANS.md`에 있다.
+- 두 창에서 함께 누르면 나중에 들어온 키를 따른다. 창이 초점을 잃으면 키를 뗀 것과 같다. 창의 `q`는 잘못 눌러 전체가 꺼지지 않게 받지 않는다.
+- 창을 CPU로 그릴 때 물리 계산이 느려지지 않게 그리는 스레드를 4개로 줄인다. 다른 값을 쓰려면 `LP_NUM_THREADS`를 정하고 실행한다.
+- 이동 방향을 바꾸면 바퀴부터 돌린다. 바퀴는 1초에 1 rad를 돌아 옆으로 갈 때는 약 1.6초(시뮬레이션 시간) 뒤에 출발한다.
+- Gazebo 창을 닫거나 조종 프로그램이 죽어도 전체가 끝난다. 명령이 끊기면 제어기도 0.5초 뒤 바퀴를 세운다.
+- 다른 변전소 창과 섞이지 않게 `GZ_PARTITION=substation_drive`를 쓴다. 다른 터미널에서 시점을 바꿀 때 같은 값을 붙인다. 두 번 켜면 두 번째는 실행되지 않는다.
+
+조종용 월드는 실행할 때 `substation.sdf`의 고정된 로봇을 구동 로봇으로 바꿔 임시로 만든다. 로봇은 한 대다. [월드 변환](../scripts/substation_drive.py) · [제어기 설정](../simulation/config/rbvogui_controllers.yaml) · [조종 설정](../simulation/config/teleop.yaml)
+
+| 이름 | 형식 | 뜻 |
+|---|---|---|
+| `/robot/robotnik_base_control/cmd_vel_unstamped` | `geometry_msgs/msg/Twist` | 조종 명령. `linear.x` 앞(m/s), `linear.y` 왼쪽(m/s), `angular.z` 왼쪽 회전(rad/s) |
+| `/robot/robotnik_base_control/emergency` | `std_msgs/msg/Bool` | `true`면 급정지. 이동 키를 누르면 `false`로 풀린다 |
+| `/keyboard/keypress` (Gazebo 토픽) | `gz.msgs.Int32` | Gazebo 창에서 누른 키의 Qt 번호. 누를 때와 반복될 때만 온다 |
+| `/robot/robotnik_base_control/cmd_vel` | `geometry_msgs/msg/TwistStamped` | 시각이 붙은 명령. 조종 프로그램은 쓰지 않는다 |
+| `/robot/robotnik_base_control/odom` | `nav_msgs/msg/Odometry` | 제어기가 명령으로 계산한 위치. 실제 위치가 아니다 |
+| `/robot/joint_states` | `sensor_msgs/msg/JointState` | 바퀴와 조향 각도(rad, rad/s) |
+| `/tf`, `/tf_static` | `tf2_msgs/msg/TFMessage` | `odom` → `base_footprint` → 로봇 각 부분 |
+| `/clock` | `rosgraph_msgs/msg/Clock` | 시뮬레이션 시각 |
+
+`base_footprint`는 로봇 중심의 바닥이고 +X가 앞, +Y가 왼쪽, +Z가 위다. `odom`은 켠 자리에서 시작하므로 월드 좌표와 다르다. 조종 프로그램은 이동 명령과 급정지 상태를 1초에 20번, QoS는 reliable, 깊이 1로 보낸다.
+
+조종 시험은 아래 명령으로 다시 한다. 두 번째와 세 번째 명령은 첫 번째가 켜진 동안 다른 터미널에서 ROS 2 환경을 읽고 실행하며, `GZ_PARTITION=substation_drive`와 `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`를 붙인다.
+
+```bash
+./scripts/drive_substation.sh --server --no-teleop   # 조종 없이 켜기
+python3 scripts/check_robot_drive.py                  # 여섯 방향 이동과 정지 거리
+python3 scripts/check_robot_sequence.py rest          # 두 동작을 잇는 36개 순서. moving, explore도 있다
+python3 scripts/check_robot_teleop.py [--gui]         # 가상 터미널로 키를 넣는 시험(혼자 켜고 끈다)
+python3 scripts/check_robot_teleop.py --gui --input window --mixed   # 실제 Gazebo 창에 키를 넣는 시험. 키보드 초점을 가져간다
+```
+
 ## 카메라 시점
 
 전체 월드 GUI를 연 뒤 다른 터미널에서 `python3 scripts/substation_view.py <시점>`을 실행한다. `GZ_PARTITION`을 사용했다면 두 터미널에서 값을 맞춘다. 시점은 눈 위치와 주시점으로 저장하며 단위는 m다. [카메라 설정](../simulation/config/camera_views.yaml)

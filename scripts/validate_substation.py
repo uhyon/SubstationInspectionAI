@@ -8,17 +8,24 @@ from itertools import combinations, product
 import json
 from math import cos, dist, isclose, sin
 import os
+from pathlib import Path
+import re
+import struct
 import subprocess
+from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 
-from generate_substation import REGISTRY, ROUTES, phase_offsets, terminals
+from generate_substation import REGISTRY, ROBOT, ROUTES, phase_offsets, terminals
 from prepare_assets import read_glb, source_metrics
+from substation_drive import CONTROLLERS, drive_world
 from substation_sdf import SIM, VERSION, model_name
 
 COUNTS = {"TR": 2, "CB": 4, "DS": 6, "CT": 4, "CVT": 2, "LA": 4, "ES": 4}
 BANKS = {"CT", "CVT", "LA", "ES"}
 BAY_X = {"LB01": -36, "TB01": -12, "TB02": 12, "LB02": 36}
 EPS = 1e-5
+ROBOT_MANIFEST = SIM / "assets" / "rbvogui_manifest.yaml"
+COLLADA = "{http://www.collada.org/2005/11/COLLADASchema}"
 
 
 def require(condition, message):
@@ -100,6 +107,173 @@ def validate_assets():
     return manifest
 
 
+def mesh_bounds(path):
+    """STL이나 DAE 메시의 경계 상자를 m 단위로 구한다."""
+    payload = path.read_bytes()
+    if path.suffix == ".stl":
+        count, = struct.unpack_from("<I", payload, 80)
+        require(count and len(payload) == 84 + 50*count, f"{path.name}: invalid binary STL")
+        points = [facet[i:i+3] for facet in struct.iter_unpack("<12fH", payload[84:]) for i in (3, 6, 9)]
+        return tuple(tuple(extreme(point[axis] for point in points) for axis in range(3)) for extreme in (min, max))
+    root = ET.fromstring(payload)
+    require(root.find(f"{COLLADA}asset/{COLLADA}unit").get("meter") == "1"
+            and root.findtext(f"{COLLADA}asset/{COLLADA}up_axis") == "Z_UP", f"{path.name}: unexpected unit or axis")
+    sources = {}
+    for mesh in root.iter(f"{COLLADA}mesh"):
+        source_id = mesh.find(f"{COLLADA}vertices/{COLLADA}input[@semantic='POSITION']").get("source")[1:]
+        source = mesh.find(f"{COLLADA}source[@id='{source_id}']/{COLLADA}float_array")
+        values = [float(value) for value in source.text.split()]
+        sources[source_id] = [(min(values[axis::3]), max(values[axis::3])) for axis in range(3)]
+    geometries = {node.get("id"): sources[node.find(f"{COLLADA}mesh/{COLLADA}vertices/{COLLADA}input").get("source")[1:]]
+                  for node in root.iter(f"{COLLADA}geometry")}
+    corners = []
+    for node in root.iter(f"{COLLADA}node"):
+        for instance in node.findall(f"{COLLADA}instance_geometry"):
+            matrix = [float(value) for value in node.findtext(f"{COLLADA}matrix").split()]
+            for corner in product(*geometries[instance.get("url")[1:]]):
+                corners.append([sum(a*b for a, b in zip(matrix[4*row:4*row+3], corner)) + matrix[4*row+3]
+                                for row in range(3)])
+    require(corners, f"{path.name}: no mesh instance")
+    return tuple(tuple(extreme(corner[axis] for corner in corners) for axis in range(3)) for extreme in (min, max))
+
+
+def validate_robot():
+    """로봇 모델이 공식 변환 결과 그대로인지 보고, 모델 좌표의 형상별 경계 상자를 돌려준다."""
+    robot = json.loads(ROBOT.read_text())
+    manifest = json.loads(ROBOT_MANIFEST.read_text())
+    folder = SIM / "models" / manifest["model"]
+    require(robot["model"] == manifest["model"], "Robot model differs from the manifest")
+    require(all(re.fullmatch(r"[0-9a-f]{40}", source["commit"]) and source["license_file"] in manifest["files"]
+                for source in manifest["sources"].values()), "Robot source commit or license is missing")
+    present = {path.relative_to(folder).as_posix() for path in folder.rglob("*") if path.is_file()}
+    require(present == set(manifest["files"]) | {"model.sdf", "model.config", "rbvogui.urdf"}, "Robot file list mismatch")
+    for name, record in manifest["files"].items():
+        require(sha256((folder / name).read_bytes()).hexdigest() == record["sha256"], f"{name}: invalid SHA-256")
+    for name, record in manifest["modified_files"].items():
+        text = (folder / name).read_text()
+        require(re.fullmatch(r"[0-9a-f]{64}", record["original_sha256"]) is not None
+                and record["original_sha256"] != manifest["files"][name]["sha256"]
+                and "MODIFIED from the original" in text[:500], f"{name}: modification notice is missing")
+        require(sum(map(int, re.findall(r'<triangles [^>]*count="(\d+)"', text))) == record["triangles_after"]
+                < record["triangles_before"], f"{name}: triangle count differs from the manifest")
+    model_payload = (folder / "model.sdf").read_bytes()
+    require(sha256(model_payload).hexdigest() == manifest["model_sdf_sha256"], "Robot model.sdf: invalid SHA-256")
+    urdf_payload = (folder / "rbvogui.urdf").read_bytes()
+    require(sha256(urdf_payload).hexdigest() == manifest["urdf_sha256"], "Robot URDF: invalid SHA-256")
+    driven = {joint.get("name") for joint in ET.fromstring(urdf_payload).findall("ros2_control/joint")}
+    require(driven == set(manifest["joints"]), "Robot URDF: driven joints differ from the model")
+    require(ET.parse(folder / "model.config").getroot().findtext("sdf") == "model.sdf", "Robot: invalid model.config")
+
+    model = ET.fromstring(model_payload).find("model")
+    links = {link.get("name"): link for link in model.findall("link")}
+    joints = {joint.findtext("child"): joint for joint in model.findall("joint")}
+    require(list(links) == manifest["links"] and model.find("static") is None, "Robot links changed or fixed in the model")
+    require({joint.get("name"): joint.get("type") for joint in joints.values()} == manifest["joints"], "Robot joints changed")
+    mass = sum(float(value.text) for value in model.findall("link/inertial/mass"))
+    require(isclose(mass, manifest["mass_kg"], abs_tol=EPS), "Robot mass changed")
+
+    def link_origin(name):
+        if name not in joints:
+            return 0, 0, 0
+        joint = joints[name]
+        x, y, z, *rotation = pose(joint)
+        require(not any(rotation) and not any(pose(links[name])), f"{name}: rotated joint frame is not supported")
+        require(joint.find("pose").get("relative_to") == joint.findtext("parent"), f"{name}: unexpected joint frame")
+        return tuple(a+b for a, b in zip(link_origin(joint.findtext("parent")), (x, y, z)))
+
+    cache = {}
+    shapes = []
+    for name, link in links.items():
+        origin = link_origin(name)
+        for shape in [*link.findall("visual"), *link.findall("collision")]:
+            mesh = shape.find("geometry/mesh")
+            radius = shape.findtext("geometry/sphere/radius")
+            if mesh is not None:
+                prefix = f"model://{manifest['model']}/"
+                uri = mesh.findtext("uri")
+                require(uri.startswith(prefix) and uri.removeprefix(prefix) in manifest["files"],
+                        f"Robot: mesh outside the package {uri}")
+                if uri not in cache:
+                    cache[uri] = mesh_bounds(folder / uri.removeprefix(prefix))
+                scale = numbers(mesh, "scale")
+                bounds = transform([[a*b for a, b in zip(corner, scale)] for corner in cache[uri]], pose(shape))
+            elif radius is not None:
+                bounds = transform(((-float(radius),)*3, (float(radius),)*3), (*pose(shape)[:3], 0, 0, 0))
+            else:
+                bounds = shape_bounds(shape)
+            shapes.append((name, shape.tag, tuple(tuple(a+b for a, b in zip(corner, origin)) for corner in bounds)))
+    return robot, shapes
+
+
+def check_robot(robot, shapes, placed, registry, instances, static):
+    require(set(placed) == {robot["id"]}, "World must contain exactly one patrol robot")
+    model, actual_pose, fixed = placed[robot["id"]]
+    robot_pose = (*robot["xyz_m"], 0, 0, robot["yaw_rad"])
+    require(model == robot["model"] and fixed == robot["static"]
+            and all(isclose(a, b, abs_tol=EPS) for a, b in zip(actual_pose, robot_pose)), "Robot differs from its config")
+    boxes = [(name, tag, transform(bounds, robot_pose)) for name, tag, bounds in shapes]
+    envelope = tuple(tuple(extreme(box[side][axis] for _, _, box in boxes) for axis in range(3))
+                     for side, extreme in enumerate((min, max)))
+    road = registry["patrol_road"]
+    for axis, key in enumerate(("x_limits_m", "y_limits_m")):
+        require(road[key][0] <= envelope[0][axis] and envelope[1][axis] <= road[key][1], "Robot is not on the patrol road")
+    wheels = [name for name, _, _ in shapes if name.endswith("_wheel") and not name.endswith("_base_wheel")]
+    require(len(set(wheels)) == 4, "Robot must have four wheels")
+    for name, tag, box in boxes:
+        if name in wheels and tag == "collision":
+            require(abs(box[0][2]) < 1e-3, f"{name}: wheel does not touch the ground")
+    require(envelope[0][2] > -5e-3, "Robot penetrates the ground")
+
+    obstacles = [(name, transform(asset["runtime_bounds_z_up_m"], instance_pose))
+                 for name, (asset, instance_pose) in instances.items()]
+    for model_node in static:
+        # 바닥 표시와 도로 면은 로봇이 밟고 서는 면이라 충돌 형상만 비교한다.
+        for collision in model_node.findall(".//collision"):
+            obstacles.append((model_node.get("name"), transform(shape_bounds(collision), pose(model_node))))
+    nearest = (float("inf"), None)
+    for name, box in obstacles:
+        require(not overlaps(envelope, box, (0, 1, 2)) or box[1][2] <= EPS, f"Robot overlaps {name}")
+        if box[1][2] > EPS:
+            gap = dist((0, 0), [max(0, box[0][i]-envelope[1][i], envelope[0][i]-box[1][i]) for i in (0, 1)])
+            nearest = min(nearest, (gap, name))
+    return envelope, nearest
+
+
+def check_drive_setup(robot):
+    """조종용 월드에 구동 로봇이 한 대뿐이고, 제어기 설정이 모델과 맞는지 본다."""
+    manifest = json.loads(ROBOT_MANIFEST.read_text())
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary) / "drive.sdf"
+        drive_world(SIM / "worlds" / "substation.sdf", path)
+        world = ET.parse(path).find("world")
+    uri = f"model://{manifest['model']}"
+    driven = [node for node in world.findall("include") if node.findtext("uri") == uri]
+    require(len(driven) == 1 and driven[0].findtext("name") == robot["id"]
+            and driven[0].findtext("static") == "false" and len(driven[0].findall("plugin")) == 1,
+            "Drive world must contain one driven robot")
+    settings = CONTROLLERS.read_text()
+    require(set(re.findall(r"joint_name: (\S+)", settings)) == set(manifest["joints"]),
+            "Controller joints differ from the model")
+    model = ET.parse(SIM / "models" / manifest["model"] / "model.sdf").find("model")
+    x, y, *_ = pose(model.find("joint[@name='front_left_steering_joint']"))
+    radius = float(model.findtext("link[@name='front_left_wheel']/collision/geometry/sphere/radius"))
+    for key, value in (("wheel_radius", radius), ("wheel_base", 2*x), ("track_width", 2*y)):
+        found = re.findall(rf"^ *{key}: ([0-9.]+)$", settings, re.MULTILINE)
+        require(len(found) == 1 and isclose(float(found[0]), value, abs_tol=EPS), f"Controller {key} differs from the model")
+    keys = [node for node in world.findall("gui/plugin") if node.get("filename") == "KeyPublisher"]
+    require(len(keys) == 1, "Drive world must publish window keys once")
+    teleop = json.loads((SIM / "config" / "teleop.yaml").read_text())
+    limits = {axis: float(value) for axis, value in
+              re.findall(r"^ {10}([xyz]):\n(?: *#.*\n)* *velocity: \{min: -[0-9.]+, max: ([0-9.]+)\}", settings, re.MULTILINE)}
+    wheels = [float(value) for value in re.findall(r"traction:\n.*\n.*\n *velocity: \{min: -[0-9.]+, max: ([0-9.]+)\}", settings)]
+    require(set(limits) == set("xyz") and len(wheels) == 4, "Controller speed limits not found")
+    for key, limit in (("forward_mps", min(limits["x"], min(wheels)*radius)),
+                       ("sideways_mps", min(limits["y"], min(wheels)*radius)), ("turn_radps", limits["z"])):
+        require(0 < teleop[key] <= limit, f"Teleop {key} exceeds the controller limit")
+    # 0이면 반대쪽 옆 이동이 막히고, 0.01 이상이면 바퀴가 반 바퀴 돌아 출발이 늦는다(실측).
+    require(0 < teleop["sideways_forward_bias_mps"] <= 0.001, "Teleop sideways_forward_bias_mps is out of the tested range")
+
+
 def parse_world(name, assets):
     root = ET.parse(SIM / "worlds" / f"{name}.sdf").getroot()
     world = root.find("world")
@@ -108,8 +282,14 @@ def parse_world(name, assets):
             f"{name}: shadows must start disabled")
     models = {asset["model"]: asset for asset in assets.values()}
     instances = {}
+    robots = {}
+    robot_uri = f"model://{json.loads(ROBOT_MANIFEST.read_text())['model']}"
     for node in world.findall("include"):
         model_uri = node.findtext("uri")
+        if model_uri == robot_uri:
+            require(node.findtext("name") not in robots, "Duplicate robot ID")
+            robots[node.findtext("name")] = (model_uri[8:], pose(node), node.findtext("static") == "true")
+            continue
         require(model_uri.startswith("model://") and model_uri[8:] in models, f"Unknown URI {model_uri}")
         item_id = node.findtext("name")
         require(item_id and item_id not in instances, f"Duplicate include ID {item_id}")
@@ -121,9 +301,10 @@ def parse_world(name, assets):
             require(uri.startswith("model://substation_surfaces/")
                     and (SIM / "models" / uri[8:]).is_file(), f"{name}: missing local surface resource {uri}")
     names = [model.get("name") for model in static]
-    require(len(set(names)) == len(names) and not set(instances) & set(names), "Duplicate world entity")
+    require(len(set(names)) == len(names) and not set(instances) & set(names)
+            and not set(robots) & {*instances, *names}, "Duplicate world entity")
     require(all(model.findtext("static") == "true" for model in static), f"{name}: nonstatic geometry")
-    return instances, static
+    return instances, static, robots
 
 
 def registry_instances(registry, assets):
@@ -446,12 +627,15 @@ def main():
     try:
         assets = validate_assets()
         registry = json.loads(REGISTRY.read_text())
-        smoke, _ = parse_world("asset_test", assets)
-        require(smoke == {"LA_SMOKE_TEST": (assets["LA"], (0, 0, 0, 0, 0, 0))}, "Incorrect smoke test asset")
+        smoke, _, smoke_robots = parse_world("asset_test", assets)
+        require(not smoke_robots and smoke == {"LA_SMOKE_TEST": (assets["LA"], (0, 0, 0, 0, 0, 0))}, "Incorrect smoke test asset")
         expected = registry_instances(registry, assets)
-        instances, static = parse_world("substation", assets)
+        instances, static, robots = parse_world("substation", assets)
         terminal_count = check_terminal_meshes(registry, assets)
         clearance, phase_gap = check_layout(registry, instances, expected, static)
+        robot, robot_shapes = validate_robot()
+        envelope, (robot_gap, robot_neighbour) = check_robot(robot, robot_shapes, robots, registry, instances, static)
+        check_drive_setup(robot)
         if args.gazebo:
             check_gazebo_schema()
     except (ValueError, OSError, ET.ParseError, subprocess.CalledProcessError) as error:
@@ -462,6 +646,8 @@ def main():
     print(f"Patrol road lowest conductor envelope: {clearance:.2f} m above grade")
     print(f"{terminal_count} catalog contact envelopes verified against leads")
     print(f"Generated cross-phase conductor envelope gap: {phase_gap:.3f} m")
+    size = " x ".join(f"{upper-lower:.3f}" for lower, upper in zip(*envelope))
+    print(f"Patrol robot envelope {size} m, wheels on the ground, {robot_gap:.2f} m to {robot_neighbour}")
 
 
 if __name__ == "__main__":
