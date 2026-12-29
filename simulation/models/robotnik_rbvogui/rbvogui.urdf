@@ -1,0 +1,791 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:ns0="http://gazebosim.org/schema" name="rbvogui">
+  <link name="base_footprint" />
+  <joint name="base_footprint_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.1165" />
+    <parent link="base_footprint" />
+    <child link="base_link" />
+  </joint>
+  <link name="base_link" />
+  <joint name="chassis_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="-0.012 0 0.1775" />
+    <parent link="base_link" />
+    <child link="chassis_link" />
+  </joint>
+  <link name="chassis_link">
+    <inertial>
+      <mass value="25.0" />
+      <origin xyz="0 0 0.10" />
+      <inertia ixx="1.4744666666666666" ixy="0" ixz="0" iyy="3.434635416666666" iyz="0" izz="4.707435416666667" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_chassis.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0 " xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_chassis.dae" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="battery_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0.02952 0 0" />
+    <parent link="chassis_link" />
+    <child link="battery_link" />
+  </joint>
+  <link name="battery_link">
+    <inertial>
+      <mass value="45.0" />
+      <origin xyz="0 0 -0.05" />
+      <inertia ixx="0.06054000000000001" ixy="0" ixz="0" iyy="0.27684375000000006" iyz="0" izz="0.31038375" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_battery.stl" />
+      </geometry>
+      <material name="darkgrey">
+        <color rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0 " xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_battery.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_logos_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 -0.1775" />
+    <parent link="chassis_link" />
+    <child link="base_logos_link" />
+  </joint>
+  <link name="base_logos_link">
+    <visual>
+      <origin rpy="0 0 0 " xyz="-0.015 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_base_logos.stl" scale="1.001 1.076 1.001" />
+      </geometry>
+      <material name="lightred">
+        <color rgba="0.9 0.2 0.2 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="leds_joint" type="fixed">
+    <origin rpy="0 0 0 " xyz="0 0 0.1025" />
+    <parent link="chassis_link" />
+    <child link="leds_link" />
+  </joint>
+  <link name="leds_link">
+    <visual>
+      <origin rpy="0 0 0.0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_leds.stl" />
+      </geometry>
+      <material name="lightgreen">
+        <color rgba="0.1 1.0 0.1 1" />
+      </material>
+    </visual>
+  </link>
+  <gazebo reference="base_link">
+    <visual>
+      <material>
+        <ambient>0.0 0.0 0.0 1.0</ambient>
+        <diffuse>0.2 0.2 0.2 1.0</diffuse>
+        <specular>0.508273 0.508273 0.508273 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="battery_link">
+    <visual>
+      <material>
+        <ambient>0.0 0.0 0.0 1.0</ambient>
+        <diffuse>0.2 0.2 0.2 1.0</diffuse>
+        <specular>0.508273 0.508273 0.508273 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="base_docking_contact">
+    <visual>
+      <material>
+        <ambient>0.7 0.3 0.0 1.0</ambient>
+        <diffuse>0.7 0.3 0.0 1.0</diffuse>
+        <specular>0.7 0.3 0.0 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="base_logos_link">
+    <visual>
+      <material>
+        <ambient>1.0 0.0 0.0 1.0</ambient>
+        <diffuse>0.50754 0.50754 0.50754 1.0</diffuse>
+        <specular>0.508273 0.508273 0.508273 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <gazebo reference="leds_link">
+    <visual>
+      <material>
+        <ambient>0.0 1.0 0.0 1.0</ambient>
+        <diffuse>0.0 1.0 0.0 1.0</diffuse>
+        <specular>0.0 1.0 0.0 1.0</specular>
+        <emissive>0.0 0.0 0.0 0.0</emissive>
+      </material>
+    </visual>
+  </gazebo>
+  <link name="base_docking_contact">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/bases/rbvogui/rbvogui_base_docking_contact.stl" />
+      </geometry>
+      <material name="lighbrown">
+        <color rgba="0.7 0.3 0.0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="base_docking_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.5235 0 0.09265" />
+    <parent link="chassis_link" />
+    <child link="base_docking_contact" />
+  </joint>
+  <joint name="front_right_steering_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_right_base_wheel" />
+    <origin rpy="0 0 0" xyz="0.368 -0.235 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="front_right_base_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 1.5707963267948966" xyz="0 0 0.07766666666666668" />
+      <inertia ixx="0.010565989583333333" ixy="0" ixz="0" iyy="0.010565989583333333" iyz="0" izz="0.016965312500000003" />
+    </inertial>
+  </link>
+  <gazebo reference="front_right_base_wheel">
+    <mu1>0.40</mu1>
+    <mu2>0.35</mu2>
+    <kp>8.75e9</kp>
+    <kd>8.25e0</kd>
+    <fdir1>0 0 0</fdir1>
+  </gazebo>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_base_wheel" />
+    <child link="front_right_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="front_right_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <sphere radius="0.1165" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02484291666666667" ixy="0" ixz="0" iyy="0.02484291666666667" iyz="0" izz="0.033930625000000006" />
+    </inertial>
+  </link>
+  <gazebo reference="front_right_wheel">
+    <mu1>0.9</mu1>
+    <mu2>0.5</mu2>
+    <fdir1 ns0:expressed_in="base_footprint">0 1 0</fdir1>
+    <kp>2.75e9</kp>
+    <kd>8.25e1</kd>
+    <maxVel>0.1</maxVel>
+    <minDepth>0.003</minDepth>
+    <slip1>0.05</slip1>
+    <slip2>0.05</slip2>
+  </gazebo>
+  <joint name="front_left_steering_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_left_base_wheel" />
+    <origin rpy="0 0 0" xyz="0.368 0.235 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="front_left_base_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 0" xyz="0 0 0.07766666666666668" />
+      <inertia ixx="0.010565989583333333" ixy="0" ixz="0" iyy="0.010565989583333333" iyz="0" izz="0.016965312500000003" />
+    </inertial>
+  </link>
+  <gazebo reference="front_left_base_wheel">
+    <mu1>0.40</mu1>
+    <mu2>0.35</mu2>
+    <kp>8.75e9</kp>
+    <kd>8.25e0</kd>
+    <fdir1>0 0 0</fdir1>
+  </gazebo>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_base_wheel" />
+    <child link="front_left_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="front_left_wheel">
+    <visual>
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <sphere radius="0.1165" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02484291666666667" ixy="0" ixz="0" iyy="0.02484291666666667" iyz="0" izz="0.033930625000000006" />
+    </inertial>
+  </link>
+  <gazebo reference="front_left_wheel">
+    <mu1>0.9</mu1>
+    <mu2>0.5</mu2>
+    <fdir1 ns0:expressed_in="base_footprint">0 1 0</fdir1>
+    <kp>2.75e9</kp>
+    <kd>8.25e1</kd>
+    <maxVel>0.1</maxVel>
+    <minDepth>0.003</minDepth>
+    <slip1>0.05</slip1>
+    <slip2>0.05</slip2>
+  </gazebo>
+  <joint name="back_left_steering_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="back_left_base_wheel" />
+    <origin rpy="0 0 0" xyz="-0.368 0.235 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="back_left_base_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 0" xyz="0 0 0.07766666666666668" />
+      <inertia ixx="0.010565989583333333" ixy="0" ixz="0" iyy="0.010565989583333333" iyz="0" izz="0.016965312500000003" />
+    </inertial>
+  </link>
+  <gazebo reference="back_left_base_wheel">
+    <mu1>0.40</mu1>
+    <mu2>0.35</mu2>
+    <kp>8.75e9</kp>
+    <kd>8.25e0</kd>
+    <fdir1>0 0 0</fdir1>
+  </gazebo>
+  <joint name="back_left_wheel_joint" type="continuous">
+    <parent link="back_left_base_wheel" />
+    <child link="back_left_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="back_left_wheel">
+    <visual>
+      <origin rpy="3.141592653589793 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <sphere radius="0.1165" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02484291666666667" ixy="0" ixz="0" iyy="0.02484291666666667" iyz="0" izz="0.033930625000000006" />
+    </inertial>
+  </link>
+  <gazebo reference="back_left_wheel">
+    <mu1>0.9</mu1>
+    <mu2>0.5</mu2>
+    <fdir1 ns0:expressed_in="base_footprint">0 1 0</fdir1>
+    <kp>2.75e9</kp>
+    <kd>8.25e1</kd>
+    <maxVel>0.1</maxVel>
+    <minDepth>0.003</minDepth>
+    <slip1>0.05</slip1>
+    <slip2>0.05</slip2>
+  </gazebo>
+  <joint name="back_right_steering_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="back_right_base_wheel" />
+    <origin rpy="0 0 0" xyz="-0.368 -0.235 0.0" />
+    <axis xyz="0 0 1" />
+    <limit effort="200.0" lower="-3.00" upper="3.00" velocity="100.0" />
+    <dynamics damping="1.0" friction="1.0" />
+  </joint>
+  <link name="back_right_base_wheel">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.5" />
+      <origin rpy="1.5707963267948966 1.5707963267948966 1.5707963267948966" xyz="0 0 0.07766666666666668" />
+      <inertia ixx="0.010565989583333333" ixy="0" ixz="0" iyy="0.010565989583333333" iyz="0" izz="0.016965312500000003" />
+    </inertial>
+  </link>
+  <gazebo reference="back_right_base_wheel">
+    <mu1>0.40</mu1>
+    <mu2>0.35</mu2>
+    <kp>8.75e9</kp>
+    <kd>8.25e0</kd>
+    <fdir1>0 0 0</fdir1>
+  </gazebo>
+  <joint name="back_right_wheel_joint" type="continuous">
+    <parent link="back_right_base_wheel" />
+    <child link="back_right_wheel" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <joint_properties damping="0.5" friction="2.0" />
+  </joint>
+  <link name="back_right_wheel">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <sphere radius="0.1165" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02484291666666667" ixy="0" ixz="0" iyy="0.02484291666666667" iyz="0" izz="0.033930625000000006" />
+    </inertial>
+  </link>
+  <gazebo reference="back_right_wheel">
+    <mu1>0.9</mu1>
+    <mu2>0.5</mu2>
+    <fdir1 ns0:expressed_in="base_footprint">0 1 0</fdir1>
+    <kp>2.75e9</kp>
+    <kd>8.25e1</kd>
+    <maxVel>0.1</maxVel>
+    <minDepth>0.003</minDepth>
+    <slip1>0.05</slip1>
+    <slip2>0.05</slip2>
+  </gazebo>
+  <joint name="imu_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.127 -0.129 0.212" />
+    <parent link="base_link" />
+    <child link="imu_base_link" />
+  </joint>
+  <link name="imu_base_link">
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0 0.01" />
+      <mass value="0.05" />
+      <inertia ixx="3.3333333333333337e-06" ixy="0" ixz="0" iyy="3.3333333333333337e-06" iyz="0" izz="3.3333333333333337e-06" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <material name="vectornav_imu_color">
+        <color rgba="1 0 0 1" />
+      </material>
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/imu/vectornav_vn100.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0045" />
+      <geometry>
+        <box size="0.036 0.037 0.009" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <axis xyz="1 0 0" />
+    <origin xyz="-0.00745 0.0 0.0088" />
+    <parent link="imu_base_link" />
+    <child link="imu_link" />
+  </joint>
+  <link name="imu_link" />
+  <gazebo reference="imu_base_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <joint name="front_laser_base_joint" type="fixed">
+    <origin rpy="0 -3.141592653589793 -2.356194490192345" xyz="0.53 0.33 0.1145" />
+    <parent link="base_link" />
+    <child link="front_laser_base_link" />
+  </joint>
+  <link name="front_laser_base_link">
+    <visual>
+      <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/2d_lidar/sick/s300.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/2d_lidar/sick/s300.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.25" />
+      <origin rpy="0 0 0" xyz="-0.0017 0 0.042875" />
+      <inertia ixx="0.00022818880208333336" ixy="0" ixz="0" iyy="0.0002307096354166667" iyz="0" izz="0.0001525208333333333" />
+    </inertial>
+  </link>
+  <joint name="front_laser_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0 0.116" />
+    <parent link="front_laser_base_link" />
+    <child link="front_laser_link" />
+  </joint>
+  <link name="front_laser_link" />
+  <joint name="rear_laser_base_joint" type="fixed">
+    <origin rpy="0 -3.141592653589793 0.7853981633974483" xyz="-0.53 -0.33 0.1145" />
+    <parent link="base_link" />
+    <child link="rear_laser_base_link" />
+  </joint>
+  <link name="rear_laser_base_link">
+    <visual>
+      <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/2d_lidar/sick/s300.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/2d_lidar/sick/s300.dae" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.25" />
+      <origin rpy="0 0 0" xyz="-0.0017 0 0.042875" />
+      <inertia ixx="0.00022818880208333336" ixy="0" ixz="0" iyy="0.0002307096354166667" iyz="0" izz="0.0001525208333333333" />
+    </inertial>
+  </link>
+  <joint name="rear_laser_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.0 0 0.116" />
+    <parent link="rear_laser_base_link" />
+    <child link="rear_laser_link" />
+  </joint>
+  <link name="rear_laser_link" />
+  <joint name="front_rgbd_camera_base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0.46462 0.0 0.18258" />
+    <parent link="base_link" />
+    <child link="front_rgbd_camera_base_link" />
+  </joint>
+  <link name="front_rgbd_camera_base_link" />
+  <joint name="front_rgbd_camera_joint" type="fixed">
+    <parent link="front_rgbd_camera_base_link" />
+    <child link="front_rgbd_camera_link" />
+    <origin rpy="0 0 0" xyz="0.01 0.02 0" />
+    <child link="front_rgbd_camera_link" />
+  </joint>
+  <link name="front_rgbd_camera_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0149 -0.0175 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.0175 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0025 -0.015 0.0" />
+      <mass value="0.1" />
+      <inertia ixx="7.270833333333333e-05" ixy="0" ixz="0" iyy="1.041666666666667e-05" iyz="0" izz="7.270833333333333e-05" />
+    </inertial>
+  </link>
+  <joint name="front_rgbd_camera_depth_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="front_rgbd_camera_link" />
+    <child link="front_rgbd_camera_depth_frame" />
+  </joint>
+  <link name="front_rgbd_camera_depth_frame" />
+  <joint name="front_rgbd_camera_depth_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="front_rgbd_camera_depth_frame" />
+    <child link="front_rgbd_camera_depth_optical_frame" />
+  </joint>
+  <link name="front_rgbd_camera_depth_optical_frame" />
+  <joint name="front_rgbd_camera_infra1_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0" />
+    <parent link="front_rgbd_camera_link" />
+    <child link="front_rgbd_camera_infra1_frame" />
+  </joint>
+  <link name="front_rgbd_camera_infra1_frame" />
+  <joint name="front_rgbd_camera_infra1_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="front_rgbd_camera_infra1_frame" />
+    <child link="front_rgbd_camera_infra1_optical_frame" />
+  </joint>
+  <link name="front_rgbd_camera_infra1_optical_frame" />
+  <joint name="front_rgbd_camera_infra2_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 -0.05 0" />
+    <parent link="front_rgbd_camera_link" />
+    <child link="front_rgbd_camera_infra2_frame" />
+  </joint>
+  <link name="front_rgbd_camera_infra2_frame" />
+  <joint name="front_rgbd_camera_infra2_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="front_rgbd_camera_infra2_frame" />
+    <child link="front_rgbd_camera_infra2_optical_frame" />
+  </joint>
+  <link name="front_rgbd_camera_infra2_optical_frame" />
+  <joint name="front_rgbd_camera_color_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.015 0" />
+    <parent link="front_rgbd_camera_link" />
+    <child link="front_rgbd_camera_color_frame" />
+  </joint>
+  <link name="front_rgbd_camera_color_frame" />
+  <joint name="front_rgbd_camera_color_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="front_rgbd_camera_color_frame" />
+    <child link="front_rgbd_camera_color_optical_frame" />
+  </joint>
+  <link name="front_rgbd_camera_color_optical_frame" />
+  <joint name="rear_rgbd_camera_base_joint" type="fixed">
+    <origin rpy="0 0 -3.141592653589793" xyz="-0.515 0.0 0.29" />
+    <parent link="base_link" />
+    <child link="rear_rgbd_camera_base_link" />
+  </joint>
+  <link name="rear_rgbd_camera_base_link" />
+  <joint name="rear_rgbd_camera_joint" type="fixed">
+    <parent link="rear_rgbd_camera_base_link" />
+    <child link="rear_rgbd_camera_link" />
+    <origin rpy="0 0 0" xyz="0.01 0.02 0" />
+    <child link="rear_rgbd_camera_link" />
+  </joint>
+  <link name="rear_rgbd_camera_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0149 -0.0175 0" />
+      <geometry>
+        <mesh filename="package://robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.0175 0" />
+      <geometry>
+        <box size="0.02505 0.09 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0025 -0.015 0.0" />
+      <mass value="0.1" />
+      <inertia ixx="7.270833333333333e-05" ixy="0" ixz="0" iyy="1.041666666666667e-05" iyz="0" izz="7.270833333333333e-05" />
+    </inertial>
+  </link>
+  <joint name="rear_rgbd_camera_depth_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="rear_rgbd_camera_link" />
+    <child link="rear_rgbd_camera_depth_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_depth_frame" />
+  <joint name="rear_rgbd_camera_depth_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="rear_rgbd_camera_depth_frame" />
+    <child link="rear_rgbd_camera_depth_optical_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_depth_optical_frame" />
+  <joint name="rear_rgbd_camera_infra1_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0" />
+    <parent link="rear_rgbd_camera_link" />
+    <child link="rear_rgbd_camera_infra1_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_infra1_frame" />
+  <joint name="rear_rgbd_camera_infra1_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="rear_rgbd_camera_infra1_frame" />
+    <child link="rear_rgbd_camera_infra1_optical_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_infra1_optical_frame" />
+  <joint name="rear_rgbd_camera_infra2_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 -0.05 0" />
+    <parent link="rear_rgbd_camera_link" />
+    <child link="rear_rgbd_camera_infra2_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_infra2_frame" />
+  <joint name="rear_rgbd_camera_infra2_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="rear_rgbd_camera_infra2_frame" />
+    <child link="rear_rgbd_camera_infra2_optical_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_infra2_optical_frame" />
+  <joint name="rear_rgbd_camera_color_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.015 0" />
+    <parent link="rear_rgbd_camera_link" />
+    <child link="rear_rgbd_camera_color_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_color_frame" />
+  <joint name="rear_rgbd_camera_color_optical_joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="rear_rgbd_camera_color_frame" />
+    <child link="rear_rgbd_camera_color_optical_frame" />
+  </joint>
+  <link name="rear_rgbd_camera_color_optical_frame" />
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="front_left_steering_joint">
+      <command_interface name="position">
+        <param name="min">-2</param>
+        <param name="max">2</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="front_right_steering_joint">
+      <command_interface name="position">
+        <param name="min">-2</param>
+        <param name="max">2</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="back_left_steering_joint">
+      <command_interface name="position">
+        <param name="min">-2</param>
+        <param name="max">2</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="back_right_steering_joint">
+      <command_interface name="position">
+        <param name="min">-2</param>
+        <param name="max">2</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="back_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-20</param>
+        <param name="max">20</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="back_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-20</param>
+        <param name="max">20</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+  </ros2_control>
+</robot>

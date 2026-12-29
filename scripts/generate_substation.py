@@ -13,6 +13,7 @@ from substation_sdf import (
 
 REGISTRY = SIM / "config" / "equipment_registry.yaml"
 ROUTES = SIM / "config" / "patrol_routes.yaml"
+ROBOT = SIM / "config" / "patrol_robot.yaml"
 GRAVEL = "0.49 0.47 0.40 1"
 ASPHALT = "0.24 0.27 0.30 1"
 WHITE = "0.87 0.88 0.83 1"
@@ -299,6 +300,12 @@ def bay_conductors(world, registry, bay, equipment):
                 branch(link, f"{phase}_{source}_branch", branch_origins[source], main, i*0.42)
 
 
+def patrol_robot(world, robot):
+    include(world, robot["model"], robot["id"], robot["xyz_m"], robot["yaw_rad"])
+    # 모델 파일은 조인트를 가진 채로 두고, 월드에 놓을 때만 고정한다.
+    element(world.findall("include")[-1], "static", str(robot["static"]).lower())
+
+
 def normalize_baseline_collision_names(path):
     """복구용 snapshot은 그대로 두고, 겹치는 collision 이름만 고친다."""
     if not path.is_file():
@@ -341,6 +348,7 @@ def main():
     equipment = {item["id"]: item for item in registry["equipment"]}
     for bay in registry["bays"]:
         bay_conductors(world, registry, bay, equipment)
+    patrol_robot(world, json.loads(ROBOT.read_text()))
     write_xml(root, SIM / "worlds" / "substation.sdf")
     normalize_baseline_collision_names(SIM / "worlds" / "substation_baseline.sdf")
 

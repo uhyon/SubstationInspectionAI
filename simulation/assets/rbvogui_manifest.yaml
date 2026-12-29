@@ -1,0 +1,165 @@
+{
+  "model": "robotnik_rbvogui",
+  "sources": {
+    "robotnik_description": {
+      "url": "https://github.com/RobotnikAutomation/robotnik_description",
+      "branch": "jazzy-devel",
+      "commit": "48b4d3cbe9c9db56cca7b6b1976890547c431d95",
+      "license": "BSD-3-Clause",
+      "license_file": "robotnik_description/LICENSE"
+    },
+    "robotnik_sensors": {
+      "url": "https://github.com/RobotnikAutomation/robotnik_sensors",
+      "branch": "jazzy-devel",
+      "commit": "0b86070f82b588cae5dd3abfe36fb6e478b7807e",
+      "license": "BSD-3-Clause",
+      "license_file": "robotnik_sensors/LICENSE"
+    }
+  },
+  "entry_file": "robotnik_description/robots/rbvogui/rbvogui.urdf.xacro",
+  "xacro_arguments": "official defaults",
+  "converter": "xacro, then gz sdf -p",
+  "removed_after_conversion": [
+    "back_left_wheel/slip1=0.05",
+    "back_left_wheel/slip2=0.05",
+    "back_right_wheel/slip1=0.05",
+    "back_right_wheel/slip2=0.05",
+    "front_left_wheel/slip1=0.05",
+    "front_left_wheel/slip2=0.05",
+    "front_right_wheel/slip1=0.05",
+    "front_right_wheel/slip2=0.05"
+  ],
+  "modified_files": {
+    "robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae": {
+      "original_url": "https://github.com/RobotnikAutomation/robotnik_sensors/blob/0b86070f82b588cae5dd3abfe36fb6e478b7807e/robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae",
+      "original_sha256": "ccab9de94a867e5b356db854b0130f8a6ed53c57270a8a69dd6df749115806fe",
+      "original_bytes": 37531912,
+      "method": "scripts/simplify_mesh.py: quadric error edge collapse onto original vertices",
+      "tolerance_mm": 0.1,
+      "triangles_before": 231186,
+      "triangles_after": 48481,
+      "bounds_mm": 0.0,
+      "surface_mean_mm": 0.004,
+      "surface_p99_mm": 0.0249,
+      "surface_max_mm": 0.1606,
+      "colors": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          135,
+          160
+        ],
+        [
+          54,
+          54,
+          54
+        ],
+        [
+          138,
+          138,
+          138
+        ],
+        [
+          152,
+          146,
+          134
+        ]
+      ]
+    }
+  },
+  "links": [
+    "base_footprint",
+    "back_left_base_wheel",
+    "back_left_wheel",
+    "back_right_base_wheel",
+    "back_right_wheel",
+    "front_left_base_wheel",
+    "front_left_wheel",
+    "front_right_base_wheel",
+    "front_right_wheel"
+  ],
+  "joints": {
+    "back_left_steering_joint": "revolute",
+    "back_left_wheel_joint": "revolute",
+    "back_right_steering_joint": "revolute",
+    "back_right_wheel_joint": "revolute",
+    "front_left_steering_joint": "revolute",
+    "front_left_wheel_joint": "revolute",
+    "front_right_steering_joint": "revolute",
+    "front_right_wheel_joint": "revolute"
+  },
+  "frames": 64,
+  "mass_kg": 100.75,
+  "model_sdf_sha256": "df875528eea02de57822a20f850fe73106ca71518c098caa8f1c73f218b4f955",
+  "urdf_sha256": "7f238e6689eb339a10aa0129b5bcc8d1a1cfc939113ced2c6f90b7703a626656",
+  "files": {
+    "robotnik_description/LICENSE": {
+      "sha256": "3fdabe419eb56e254a6d48f19785c7a226cb3bcd5d6c86dab31ea65e7a931109",
+      "bytes": 1502
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_base_docking_contact.stl": {
+      "sha256": "2f2ce69beb72d4d3cf0387ed0c6a5012b0ab639bcb2a763c5b7e8f738fe126d9",
+      "bytes": 102684
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_base_logos.stl": {
+      "sha256": "b8c87af7fbe8338415175417e510619a13226e411affa5a49903e660420268e6",
+      "bytes": 59084
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_battery.stl": {
+      "sha256": "9ee6a086c905a9c7c778d4614d7698152a31234f0806cc6fed659c041e13023f",
+      "bytes": 12484
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_chassis.dae": {
+      "sha256": "5b7add699285e05c8f19dbda28631537dade9ee1789c85e858d76ee60b2b0329",
+      "bytes": 19251
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_chassis_color.png": {
+      "sha256": "3d4f40fb6a01c39415fd00e9430571e9568d586257b523523086b69063d09699",
+      "bytes": 25013
+    },
+    "robotnik_description/meshes/bases/rbvogui/rbvogui_leds.stl": {
+      "sha256": "fcdea8b82cf72ef3e2e529ce52b808d27df269a51f3be8b23c3c8865fc63a562",
+      "bytes": 2484
+    },
+    "robotnik_description/meshes/wheels/rubber_wheel/rubber_wheel.dae": {
+      "sha256": "528d7ca0bcfa8e082983333bf57ea4083aed98128b67808908857a6947348d9f",
+      "bytes": 791235
+    },
+    "robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl.png": {
+      "sha256": "02d2ccec5bd7c824d112ae84ff6990a8cbd833aaa49113d5f0041061a53952e0",
+      "bytes": 113126
+    },
+    "robotnik_description/meshes/wheels/steering_wheel/mw_frame_stl_color.dae": {
+      "sha256": "b6617aced3f8192564de565080c4435fc9dbc4fb398ea0ef43a37fea727a13a4",
+      "bytes": 92747
+    },
+    "robotnik_sensors/LICENSE": {
+      "sha256": "9f73bc0a747c3e3c90b8082c4a0537962f9f586242afefe7503402da50ebdecb",
+      "bytes": 1496
+    },
+    "robotnik_sensors/meshes/2d_lidar/sick/s300.dae": {
+      "sha256": "613fc219afa102e7672976f54e32f6cd03659bc70d328728758210b6f872299a",
+      "bytes": 234898
+    },
+    "robotnik_sensors/meshes/2d_lidar/sick/s300.png": {
+      "sha256": "979e4b0baa0f84224e00c76c55d9a44b1ff64b57d4b3c33d9c25a1a9351bd475",
+      "bytes": 122886
+    },
+    "robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435.png": {
+      "sha256": "5690a0f1c6e568e7b6d3d96a62afbe4915c90c15dd22852ccec2ce146a0ebc71",
+      "bytes": 53905
+    },
+    "robotnik_sensors/meshes/depth/intel_realsense_d435/intel_d435_color.dae": {
+      "sha256": "297e4415830bc3d7fffada1d0a039b99ed98824ecfb7f175a972245723e25f79",
+      "bytes": 4659545
+    },
+    "robotnik_sensors/meshes/imu/vectornav_vn100.stl": {
+      "sha256": "48a5ed50cec0620330b68a139b7fe11a090516b30bc1f8babab4e1596da60502",
+      "bytes": 504984
+    }
+  }
+}

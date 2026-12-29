@@ -15750,5 +15750,11 @@
       <name>LINE02_gantry</name>
       <pose>36 36.75 0 0 0 3.14159265</pose>
     </include>
+    <include>
+      <uri>model://robotnik_rbvogui</uri>
+      <name>patrol_robot</name>
+      <pose>34 -2 0 0 0 3.14159265</pose>
+      <static>true</static>
+    </include>
   </world>
 </sdf>

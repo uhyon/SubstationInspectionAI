@@ -1,0 +1,15 @@
+{
+  "values_are_design_assumptions": true,
+  "command_topic": "/robot/robotnik_base_control/cmd_vel_unstamped",
+  "emergency_topic": "/robot/robotnik_base_control/emergency",
+  "window_key_topic": "/keyboard/keypress",
+  "forward_mps": 2.5,
+  "sideways_mps": 0.3,
+  "sideways_forward_bias_mps": 0.0001,
+  "turn_radps": 0.5,
+  "publish_hz": 20,
+  "first_press_hold_s": 0.6,
+  "window_first_press_hold_s": 0.8,
+  "repeat_hold_s": 0.2,
+  "brake_lock_s": 0.5
+}

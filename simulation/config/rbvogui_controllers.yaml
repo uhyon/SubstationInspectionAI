@@ -1,0 +1,117 @@
+# RB-VOGUI 구동 설정. scripts/drive_substation.sh가 읽는다. 단위는 m, rad, s다.
+# 기본값의 출처는 robotnik_simulation(jazzy-devel, 8273bc9)의
+# robotnik_gazebo_ignition/config/profile/rbvogui/rbvogui_ros2_control.yaml이다.
+# 공식 값과 다른 항목에는 [변경]을 붙이고 이유를 적었다.
+/**:
+  controller_manager:
+    ros__parameters:
+      use_sim_time: true
+      update_rate: 50
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+      robotnik_base_control:
+        type: robotnik_controllers/RBVoguiController
+
+  robotnik_base_control:
+    ros__parameters:
+      use_sim_time: true
+      publish_rate: 50
+      profile_list: ["base"]
+      profile: base
+      debug: true
+      open_loop: true
+
+      joint_command_timeout: 0.1
+      # [변경] 공식 2.0. 조종 프로그램이 죽었을 때 빨리 멈추도록 제조사 제어기 예시 값 0.5를 쓴다.
+      cmd_vel_timeout: 0.5
+
+      # [변경] 공식 cmd_vel_unstamped. 이 토픽은 TwistStamped를 받고,
+      # Twist는 제어기가 따로 여는 ~/cmd_vel_unstamped로 받는다. 조종 프로그램은 Twist를 쓴다.
+      cmd_vel_topic: ~/cmd_vel
+      odom_topic: ~/odom
+      emergency_topic: ~/emergency
+      joint_control_topic: ~/joint_control_command
+      set_odometry_service: ~/set_odometry
+      imu_topic: imu/data
+      # [변경] 센서 신호를 만들지 않으므로 끈다.
+      use_imu: false
+
+      # [변경] 모델의 링크 이름에는 접두사가 없다.
+      odom_frame_id: odom
+      base_frame_id: base_footprint
+      publish_odom_tf: true
+
+      # [변경] 공식 0.1125. 공식 모델의 바퀴 반지름과 맞춘다.
+      wheel_radius: 0.1165
+      # [변경] 공식 0.76, 0.4745. 공식 모델의 조향축 간격(0.368과 0.235의 두 배)과 맞춘다.
+      wheel_base: 0.736
+      track_width: 0.47
+      min_turning_ratio: 1.0
+      max_steering_position_error: 0.3
+
+      pose_covariance_diagonal: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+      twist_covariance_diagonal: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+      wheels_positions: ["front_right", "front_left", "back_right", "back_left"]
+
+      base:
+        linear:
+          x:
+            # [변경] 공식 시뮬레이션 기본값 0.8. 실제 RB-VOGUI의 최고 속도에 맞춘다.
+            # 출처: Robotnik RB-VOGUI 자료표(MM:10.24) 2쪽 "Speed 2,5 m/s". 후진도 같다고 본 것은 설계 가정이다.
+            velocity: {min: -2.5, max: 2.5}
+            # 자료표에 가속도가 없어 공식 시뮬레이션 기본값을 그대로 쓴다. 실제 로봇의 값이 아니다(설계 가정).
+            acceleration: {min: -1.0, max: 1.0}
+          y:
+            # 옆 이동과 회전의 최고 속도도 자료표에 없어 공식 시뮬레이션 기본값을 그대로 쓴다(설계 가정).
+            velocity: {min: -0.8, max: 0.8}
+            acceleration: {min: -1.0, max: 1.0}
+        angular:
+          z:
+            velocity: {min: -0.8, max: 0.8}
+            acceleration: {min: -1.2, max: 1.2}
+        # [변경] 바퀴 회전 속도 한계는 공식 6.0(약 0.70 m/s)이다. 2.5 m/s에는 2.5/0.1165 = 21.5 rad/s가 필요해
+        # 네 바퀴 모두 22.0으로 올린다. 모델(URDF)의 관절 한계 100 rad/s보다 작다.
+        front_right:
+          traction:
+            joint_name: front_right_wheel_joint
+            limits:
+              velocity: {min: -22.0, max: 22.0}
+              acceleration: {min: -10.0, max: 10.0}
+          steering:
+            joint_name: front_right_steering_joint
+            limits:
+              velocity: {min: -1.0, max: 1.0}
+              position: {min: -2.8, max: 2.8}
+        front_left:
+          traction:
+            joint_name: front_left_wheel_joint
+            limits:
+              velocity: {min: -22.0, max: 22.0}
+              acceleration: {min: -10.0, max: 10.0}
+          steering:
+            joint_name: front_left_steering_joint
+            limits:
+              velocity: {min: -1.0, max: 1.0}
+              position: {min: -2.8, max: 2.8}
+        back_right:
+          traction:
+            joint_name: back_right_wheel_joint
+            limits:
+              velocity: {min: -22.0, max: 22.0}
+              acceleration: {min: -10.0, max: 10.0}
+          steering:
+            joint_name: back_right_steering_joint
+            limits:
+              velocity: {min: -1.0, max: 1.0}
+              position: {min: -2.8, max: 2.8}
+        back_left:
+          traction:
+            joint_name: back_left_wheel_joint
+            limits:
+              velocity: {min: -22.0, max: 22.0}
+              acceleration: {min: -10.0, max: 10.0}
+          steering:
+            joint_name: back_left_steering_joint
+            limits:
+              velocity: {min: -1.0, max: 1.0}
+              position: {min: -2.8, max: 2.8}
