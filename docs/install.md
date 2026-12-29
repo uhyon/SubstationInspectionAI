@@ -104,6 +104,6 @@ colcon build --symlink-install
 ```
 
 - `sudo rosdep init`은 처음 한 번만 필요합니다. 이미 있다는 오류가 나오면 그냥 넘어갑니다.
-- ROS 2와 함께 설치되는 Gazebo는 8.15.0이고 2번에서 설치한 것은 8.16.0입니다. 로봇은 8.15.0에서 돕니다.
+- ROS 2와 함께 설치되는 Gazebo는 8.15.0이고 2번에서 설치한 것은 8.16.0입니다. 로봇 조종은 이 PC의 Gazebo 8.16.0에서 확인했고, 8.15.0에서는 확인하지 않았습니다.
 - ROS 2를 켠 터미널과 `.venv`를 켠 터미널은 따로 씁니다. 둘을 한 터미널에서 쓰는 것은 확인하지 않았습니다.
 - 공식 안내: [ROS 2 Jazzy 설치](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), [RB-VOGUI 시뮬레이션 설치](https://github.com/RobotnikAutomation/robotnik_simulation/blob/jazzy-devel/robotnik_gazebo_ignition/README.md)
